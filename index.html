@@ -9,557 +9,686 @@
 <title>Europa 2026 ✈️</title>
 <style>
 :root{color-scheme:light dark;
-  --bg:#F2F2F7;--card:#FFF;--card2:#F2F2F7;
-  --fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.07);
-  --sep:rgba(60,60,67,.33);--sep2:rgba(60,60,67,.14);
-  --t1:#000;--t2:rgba(60,60,67,.6);--t3:rgba(60,60,67,.3);
-  --blue:#007AFF;--green:#34C759;--orange:#FF9500;--red:#FF3B30;
-  --purple:#AF52DE;--teal:#32ADE6;--pink:#FF2D55;--r:12px;--rl:16px;--rs:8px;
+  --bg:#F1F1F7;--card:#FFF;
+  --sh:0 2px 22px rgba(0,0,0,.07),0 1px 6px rgba(0,0,0,.04);
+  --sh2:0 1px 8px rgba(0,0,0,.05);
+  --t1:#16162A;--t2:#64648A;--t3:#AAABB5;
+  --sep:rgba(0,0,0,.07);--fill:rgba(0,0,0,.05);--fill2:rgba(0,0,0,.03);
+  --green:#22C55E;--red:#EF4444;--orange:#F59E0B;
+  --r1:22px;--r2:16px;--r3:10px;
+  --a1:#E8623A;--a2:#F7A35C;--al:rgba(232,98,58,.12);
 }
 @media(prefers-color-scheme:dark){:root{
-  --bg:#000;--card:#1C1C1E;--card2:#2C2C2E;
-  --fill:rgba(120,120,128,.2);--fill2:rgba(120,120,128,.1);
-  --sep:rgba(84,84,88,.55);--sep2:rgba(84,84,88,.25);
-  --t1:#FFF;--t2:rgba(235,235,245,.6);--t3:rgba(235,235,245,.3);
-  --blue:#0A84FF;--green:#30D158;--orange:#FF9F0A;--red:#FF453A;
-  --purple:#BF5AF2;--teal:#64D2FF;--pink:#FF375F;
+  --bg:#0C0C18;--card:#18182A;
+  --sh:0 2px 22px rgba(0,0,0,.5),0 1px 6px rgba(0,0,0,.3);
+  --sh2:0 1px 8px rgba(0,0,0,.3);
+  --t1:#EFEFFC;--t2:rgba(239,239,252,.55);--t3:rgba(239,239,252,.28);
+  --sep:rgba(255,255,255,.065);--fill:rgba(255,255,255,.07);--fill2:rgba(255,255,255,.04);
+  --green:#4ADE80;--red:#F87171;--orange:#FBBF24;
 }}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
-body{padding-bottom:82px}
-.alg{padding:7px 14px;background:rgba(255,59,48,.08);border-bottom:1px solid rgba(255,59,48,.15);font-size:11px;font-weight:500;color:var(--red);text-align:center;line-height:1.6}
-.alg b{color:var(--green)}
-.hdr{position:sticky;top:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--sep2)}
-.hdr-bar{padding:10px 16px 7px;display:flex;align-items:center;justify-content:space-between}
-.hdr-title{font-size:18px;font-weight:700;letter-spacing:-.3px}
-.hdr-sub{font-size:11px;color:var(--t2);margin-top:1px}
-.hdr-flag{font-size:24px}
-.ctabs{display:flex;gap:5px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none}
+html,body{min-height:100%;background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:90px}
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(241,241,247,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+@media(prefers-color-scheme:dark){.hdr{background:rgba(12,12,24,.92)}}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 8px}
+.hdr-title{font-size:21px;font-weight:800;letter-spacing:-.5px}
+.hdr-sub{font-size:12px;color:var(--t2);margin-top:2px;font-weight:500}
+.hdr-btn{width:36px;height:36px;border-radius:50%;border:none;background:var(--fill);color:var(--t1);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.hdr-btn.on{background:var(--a1);color:#FFF}
+.ctabs{display:flex;gap:6px;padding:0 18px 10px;overflow-x:auto;scrollbar-width:none}
 .ctabs::-webkit-scrollbar{display:none}
-.ctab{flex-shrink:0;padding:5px 12px;border-radius:20px;border:none;background:var(--fill);color:var(--t2);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .15s,color .15s}
-.ctab.on{background:var(--blue);color:#FFF}
-.prog-wrap{height:2px;background:var(--fill2);position:sticky;top:80px;z-index:199}
-.prog-bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .3s}
-#main{padding:10px 16px 4px;display:flex;flex-direction:column;gap:10px}
-.city-hero{border-radius:var(--rl);height:84px;display:flex;align-items:center;padding:0 18px;gap:12px}
-.city-hero-e{font-size:32px;letter-spacing:2px;flex-shrink:0}
-.city-hero h2{font-size:21px;font-weight:800;color:#FFF;letter-spacing:-.3px;text-shadow:0 1px 4px rgba(0,0,0,.3)}
-.city-hero p{font-size:11.5px;color:rgba(255,255,255,.82);margin-top:2px;font-weight:500}
-.accom{background:var(--card);border-radius:var(--rl);border:1px solid var(--sep2);overflow:hidden}
-.accom-head{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--sep2)}
-.accom-icon{font-size:24px;flex-shrink:0}
-.accom-name{font-size:13.5px;font-weight:600}
-.accom-addr{font-size:11px;color:var(--t2);margin-top:2px;line-height:1.4}
-.accom-times{display:flex;border-bottom:1px solid var(--sep2)}
-.accom-time{flex:1;padding:7px 13px;border-right:1px solid var(--sep2)}
-.accom-time:last-child{border-right:none}
-.accom-time .lbl{font-size:9.5px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
-.accom-time .val{font-size:12px;font-weight:600;margin-top:2px}
-.accom-links{display:flex;padding:7px 10px;gap:7px;flex-wrap:wrap}
-.alink{flex:1;min-width:80px;text-align:center;padding:6px 8px;border-radius:var(--rs);background:var(--fill);font-size:11.5px;font-weight:600;color:var(--blue);text-decoration:none}
-.anote{font-size:10px;color:var(--t2);width:100%;padding:4px 4px 0;line-height:1.5}
-.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
-.sec-hdr h3{font-size:15.5px;font-weight:700}
-.alg-pill{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,59,48,.1);color:var(--red)}
-.food-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 4px}
+.ctab{flex-shrink:0;padding:6px 14px;border-radius:var(--r1);border:none;background:var(--fill);color:var(--t2);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .2s}
+.ctab.on{background:var(--a1);color:#FFF}
+.pgwrap{height:2.5px;background:var(--fill)}
+.pgbar{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .35s}
+/* MAIN */
+#main{padding:14px 18px 6px;display:flex;flex-direction:column;gap:14px}
+/* HERO */
+.hero{border-radius:var(--r1);overflow:hidden;height:200px;position:relative;box-shadow:var(--sh)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-fallback{position:absolute;inset:0}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.15) 55%,transparent 100%)}
+.hero-badge{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:var(--r1);padding:5px 12px;font-size:11.5px;color:#FFF;font-weight:600}
+.hero-content{position:absolute;bottom:0;left:0;right:0;padding:20px}
+.hero-name{font-size:36px;font-weight:900;color:#FFF;letter-spacing:-.8px;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.hero-sub{font-size:12.5px;color:rgba(255,255,255,.82);margin-top:5px;font-weight:500;line-height:1.5}
+/* ACCOM */
+.card{background:var(--card);border-radius:var(--r1);box-shadow:var(--sh);overflow:hidden}
+.ac-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--sep)}
+.ac-ico{width:44px;height:44px;border-radius:var(--r2);background:var(--al);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ac-name{font-size:16px;font-weight:700;line-height:1.2}
+.ac-addr{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.4}
+.ac-times{display:flex;border-bottom:1px solid var(--sep)}
+.act{flex:1;padding:11px 16px;border-right:1px solid var(--sep)}
+.act:last-child{border-right:none}
+.act .l{font-size:9.5px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.act .v{font-size:15px;font-weight:700;margin-top:3px}
+.ac-links{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px}
+.aclk{padding:8px 16px;border-radius:var(--r1);background:var(--a1);color:#FFF;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-block}
+.aclk:active{opacity:.75}
+.ac-note{width:100%;font-size:11.5px;color:var(--t2);line-height:1.6;padding:0 2px}
+/* FOOD */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-hd h2{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.alg-chip{font-size:10px;font-weight:700;padding:3px 10px;border-radius:var(--r1);background:var(--fill);color:var(--t2)}
+.food-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}
 .food-row::-webkit-scrollbar{display:none}
-.fc{flex-shrink:0;width:112px;background:var(--card);border-radius:var(--r);padding:9px;border:1px solid var(--sep2)}
-.fc-e{font-size:24px;line-height:1;display:block;margin-bottom:4px}
-.fc-n{font-size:11px;font-weight:700;color:var(--t1);line-height:1.3}
-.fc-d{font-size:9.5px;color:var(--t2);margin-top:2px;line-height:1.4}
-.fc-ok{display:inline-block;font-size:8.5px;font-weight:700;margin-top:4px;padding:2px 6px;border-radius:10px;background:rgba(52,199,89,.13);color:var(--green)}
-.fc-warn{display:inline-block;font-size:8.5px;font-weight:700;margin-top:4px;padding:2px 6px;border-radius:10px;background:rgba(255,149,0,.13);color:var(--orange)}
-.day-card{background:var(--card);border-radius:var(--rl);border:1px solid var(--sep2);overflow:hidden}
-.dh{display:flex;align-items:center;gap:6px;padding:9px 12px;cursor:pointer;user-select:none;-webkit-user-select:none}
-.dh.free{background:rgba(52,199,89,.055)}
+.fc{flex-shrink:0;width:132px;background:var(--card);border-radius:var(--r2);box-shadow:var(--sh2);overflow:hidden}
+.fc-img{width:132px;height:82px;object-fit:cover;display:block;background:var(--fill)}
+.fc-body{padding:9px 10px 11px}
+.fc-e{font-size:22px;line-height:1;margin-bottom:4px}
+.fc-n{font-size:12px;font-weight:700;line-height:1.3;color:var(--t1)}
+.fc-d{font-size:10px;color:var(--t2);margin-top:3px;line-height:1.5}
+.fc-pill{display:inline-block;font-size:9px;font-weight:800;margin-top:6px;padding:2px 7px;border-radius:var(--r1)}
+.p-ok{background:rgba(34,197,94,.12);color:var(--green)}
+.p-warn{background:rgba(245,158,11,.13);color:var(--orange)}
+.p-no{background:rgba(239,68,68,.1);color:var(--red)}
+/* DAY CARDS */
+.dh{display:flex;align-items:center;gap:8px;padding:12px 15px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:opacity .12s}
+.dh:active{opacity:.7}
+.dh.free{background:rgba(34,197,94,.055)}
 .dh.work{background:var(--fill2)}
-.dh.travel{background:rgba(255,149,0,.05)}
-.dh.holiday{background:rgba(10,132,255,.055)}
-.dh.birthday{background:rgba(255,45,85,.06)}
-.d-date{font-size:10px;font-weight:700;color:var(--t2);min-width:74px;flex-shrink:0}
-.d-title{font-size:12px;font-weight:600;flex:1;line-height:1.3}
-.dbadge{font-size:8.5px;font-weight:800;padding:2px 7px;border-radius:20px;flex-shrink:0;letter-spacing:.3px;text-transform:uppercase}
-.bf{background:rgba(52,199,89,.14);color:var(--green)}
+.dh.travel{background:rgba(245,158,11,.055)}
+.dh.holiday{background:var(--al)}
+.dh.birthday{background:rgba(239,68,68,.07)}
+.d-dt{font-size:10px;font-weight:800;color:var(--t2);min-width:68px;flex-shrink:0;text-transform:uppercase;letter-spacing:.4px}
+.d-ti{font-size:14px;font-weight:700;flex:1;line-height:1.3}
+.dbadge{font-size:8.5px;font-weight:800;padding:3px 9px;border-radius:var(--r1);flex-shrink:0;text-transform:uppercase;letter-spacing:.3px}
+.bf{background:rgba(34,197,94,.12);color:var(--green)}
 .bw{background:var(--fill);color:var(--t3)}
-.bt{background:rgba(255,149,0,.14);color:var(--orange)}
-.bh{background:rgba(10,132,255,.14);color:var(--blue)}
-.bb{background:rgba(255,45,85,.14);color:var(--pink)}
-.chv{font-size:9px;color:var(--t3);transition:transform .2s;flex-shrink:0}
+.bt{background:rgba(245,158,11,.12);color:var(--orange)}
+.bh{background:var(--al);color:var(--a1)}
+.bb{background:rgba(239,68,68,.1);color:var(--red)}
+.chv{font-size:10px;color:var(--t3);transition:transform .22s;flex-shrink:0}
 .chv.op{transform:rotate(180deg)}
-.dbody{display:none;border-top:1px solid var(--sep2)}
+.dbody{display:none;border-top:1px solid var(--sep)}
 .dbody.op{display:block}
-.route{margin:9px 12px 0;background:rgba(10,132,255,.07);border:1px solid rgba(10,132,255,.15);border-radius:var(--rs);padding:7px 9px;font-size:10px;color:var(--blue);line-height:1.5}
-.wblk{display:flex;align-items:center;gap:7px;margin:7px 12px 0;padding:6px 9px;background:var(--fill2);border-radius:var(--rs);font-size:11.5px;color:var(--t2)}
-.slots{padding:4px 0 8px}
-.slot{display:flex;padding:5px 12px;align-items:flex-start}
-.sl-left{width:42px;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
-.sl-time{font-size:9.5px;color:var(--t3);font-variant-numeric:tabular-nums;text-align:center;line-height:1.5;font-weight:500}
-.sl-line{display:flex;flex-direction:column;align-items:center;flex:1}
-.sl-icon{font-size:16px;line-height:1;margin-top:2px}
-.sl-vline{width:1.5px;background:var(--sep2);flex:1;min-height:12px;margin-top:3px}
-.sl-nl .sl-vline{display:none}
-.sl-right{flex:1;padding-left:8px;min-width:0;padding-bottom:2px}
-.sl-name{font-size:12.5px;font-weight:600;line-height:1.3}
-.sl-desc{font-size:10.5px;color:var(--t2);margin-top:3px;line-height:1.5}
-.sl-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.stag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px}
-.tp{background:rgba(52,199,89,.13);color:var(--green)}
-.tb{background:rgba(255,149,0,.13);color:var(--orange)}
+.routebar{margin:12px 14px 0;padding:10px 12px;background:var(--al);border-radius:var(--r2);font-size:12px;color:var(--a1);line-height:1.5;font-weight:500}
+.wblk{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:8px 12px;background:var(--fill);border-radius:var(--r3);font-size:13px;color:var(--t2)}
+/* TIMELINE */
+.tl{padding:6px 0 10px}
+.slot{display:flex;align-items:flex-start;padding:6px 14px}
+.sl-l{width:44px;flex-shrink:0}
+.sl-tm{font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums;font-weight:600;line-height:2;letter-spacing:-.2px}
+.sl-mid{display:flex;flex-direction:column;align-items:center;width:34px;flex-shrink:0}
+.sl-dot{width:32px;height:32px;border-radius:50%;background:var(--al);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sl-vl{width:1.5px;background:var(--sep);flex:1;min-height:14px;margin-top:4px}
+.sl-noln .sl-vl{display:none}
+.sl-r{flex:1;padding-left:10px;min-width:0;padding-bottom:2px}
+.sl-row{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.sl-name{font-size:15px;font-weight:700;line-height:1.3;flex:1}
+.sl-desc{font-size:13px;color:var(--t2);margin-top:4px;line-height:1.6}
+.sl-pic{border-radius:var(--r3);overflow:hidden;margin-top:9px;height:130px}
+.sl-pic img{width:100%;height:130px;object-fit:cover;display:block}
+.sl-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.smeta{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:var(--r1);background:var(--fill);color:var(--t2);white-space:nowrap}
+.sl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.stag{font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:var(--r1);letter-spacing:.2px}
+.tp{background:rgba(34,197,94,.12);color:var(--green)}
+.tb{background:rgba(245,158,11,.12);color:var(--orange)}
 .tt{background:var(--fill);color:var(--t2)}
-.tf{background:rgba(255,45,85,.1);color:var(--pink)}
-.tc{background:rgba(10,132,255,.1);color:var(--blue)}
-.lk{font-size:10.5px;font-weight:600;color:var(--blue);background:rgba(10,132,255,.08);padding:2px 8px;border-radius:10px;text-decoration:none;display:inline-block}
-.lk:active{opacity:.6}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:300;background:var(--card);border-top:1px solid var(--sep2);padding:6px 0 env(safe-area-inset-bottom,4px);display:flex;justify-content:space-around}
-.nbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 8px;border:none;background:none;cursor:pointer;color:var(--t3);font-family:inherit;transition:color .15s}
-.nbtn.on{color:var(--blue)}
-.nbtn-f{font-size:20px;line-height:1}
-.nbtn-l{font-size:8.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.tf{background:rgba(239,68,68,.08);color:var(--red)}
+.tc{background:var(--al);color:var(--a1)}
+.slk{font-size:11px;font-weight:700;color:var(--a1);background:var(--al);padding:3px 9px;border-radius:var(--r1);text-decoration:none;white-space:nowrap}
+.slk:active{opacity:.65}
+.seb{display:none;width:26px;height:26px;border-radius:50%;border:none;background:var(--fill);color:var(--t2);font-size:11px;cursor:pointer;flex-shrink:0;align-items:center;justify-content:center}
+.edit-mode .seb{display:flex}
+.add-slot{display:none;width:calc(100% - 28px);margin:2px 14px 10px;padding:9px;border-radius:var(--r2);border:1.5px dashed var(--sep);background:none;font-size:13px;font-weight:700;color:var(--a1);cursor:pointer;font-family:inherit;text-align:center;transition:background .15s}
+.add-slot:active{background:var(--al)}
+.edit-mode .add-slot{display:block}
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--sep);padding:6px 0 env(safe-area-inset-bottom,6px);display:flex;justify-content:space-around}
+.nbtn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 8px;border:none;background:none;cursor:pointer;color:var(--t3);font-family:inherit;transition:color .18s;min-width:54px}
+.nbtn.on{color:var(--a1)}
+.nbf{font-size:21px;line-height:1}
+.nbl{font-size:8.5px;font-weight:800;letter-spacing:.35px;text-transform:uppercase}
+/* EDIT OVERLAY */
+.eov{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.5);display:none;align-items:flex-end;backdrop-filter:blur(2px)}
+.eov.open{display:flex}
+.esheet{background:var(--card);border-radius:var(--r1) var(--r1) 0 0;width:100%;max-height:88vh;overflow-y:auto;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.ehandle{width:40px;height:4px;background:var(--sep);border-radius:4px;margin:0 auto 16px}
+.esh-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.esh-hd h3{font-size:18px;font-weight:800}
+.rst-btn{font-size:11px;font-weight:700;padding:5px 11px;border-radius:var(--r1);border:none;background:rgba(239,68,68,.1);color:var(--red);cursor:pointer;font-family:inherit}
+.ef{margin-bottom:12px}
+.ef label{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--t2);margin-bottom:5px}
+.ef input,.ef textarea{width:100%;padding:10px 12px;border-radius:var(--r2);border:2px solid var(--sep);background:var(--fill2);color:var(--t1);font-size:14px;font-family:inherit;outline:none;transition:border-color .15s;-webkit-appearance:none}
+.ef input:focus,.ef textarea:focus{border-color:var(--a1)}
+.ef textarea{height:76px;resize:none}
+.tagsel{display:flex;flex-wrap:wrap;gap:6px}
+.topt{padding:6px 12px;border-radius:var(--r1);border:none;background:var(--fill);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--t2);transition:all .15s}
+.topt.sel{background:var(--a1);color:#FFF}
+.eacts{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.erow{display:flex;gap:8px}
+.eab{flex:1;padding:13px;border-radius:var(--r2);border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.eab:active{opacity:.75}
+.eab-del{background:rgba(239,68,68,.1);color:var(--red)}
+.eab-cancel{background:var(--fill);color:var(--t2)}
+.eab-save{background:var(--a1);color:#FFF}
 </style>
 </head>
 <body>
-<div class="alg">🚫 Alérgico: <span style="color:var(--red);font-weight:700">Bacalhau · Mariscos · Moluscos · Polvo</span> &nbsp;|&nbsp; ✅ Pode: <b>Sardinha · Peixe · Carnes</b></div>
 <div class="hdr">
-  <div class="hdr-bar"><div><div class="hdr-title" id="ht">Europa 2026</div><div class="hdr-sub" id="hs">Higor + Juan ❤️</div></div><div class="hdr-flag" id="hf">✈️</div></div>
+  <div class="hdr-row">
+    <div><div class="hdr-title" id="ht">Europa 2026</div><div class="hdr-sub" id="hs">Higor + Juan ❤️</div></div>
+    <button class="hdr-btn" id="edit-btn" onclick="toggleEdit()">✏️</button>
+  </div>
   <div class="ctabs" id="ctabs"></div>
+  <div class="pgwrap"><div class="pgbar" id="pgbar" style="width:0"></div></div>
 </div>
-<div class="prog-wrap"><div class="prog-bar" id="prog" style="width:0%"></div></div>
 <div id="main"></div>
 <nav class="bnav" id="bnav"></nav>
+<div class="eov" id="eov" onclick="if(event.target===this)closeEdit()">
+  <div class="esheet">
+    <div class="ehandle"></div>
+    <div class="esh-hd">
+      <h3 id="esh-t">Editar</h3>
+      <button class="rst-btn" onclick="if(confirm('Resetar TODOS os dados para o original?'))resetAll()">↺ Resetar tudo</button>
+    </div>
+    <div class="ef"><label>Horário</label><input type="text" id="ef-t" placeholder="10:00"></div>
+    <div class="ef"><label>Nome da atividade</label><input type="text" id="ef-n"></div>
+    <div class="ef"><label>Descrição / notas</label><textarea id="ef-d"></textarea></div>
+    <div class="ef"><label>Emoji ícone</label><input type="text" id="ef-ic" placeholder="📍" style="max-width:80px"></div>
+    <div class="ef"><label>Tipo</label>
+      <div class="tagsel">
+        <button class="topt" data-tag="tip">💡 dica</button>
+        <button class="topt" data-tag="food">🍽️ comer</button>
+        <button class="topt" data-tag="book">📋 reservar</button>
+        <button class="topt" data-tag="paid">✅ pago</button>
+        <button class="topt" data-tag="car">🚗 carro</button>
+        <button class="topt" data-tag="">— nenhum</button>
+      </div>
+    </div>
+    <div class="ef"><label>💶 Preço estimado</label><input type="text" id="ef-price" placeholder="€12 por pessoa"></div>
+    <div class="ef"><label>🚇 Metro / transporte</label><input type="text" id="ef-metro" placeholder="L3 Liceu · 3 paradas"></div>
+    <div class="ef"><label>🚶 Caminhada</label><input type="text" id="ef-walk" placeholder="10min do hotel"></div>
+    <div class="ef"><label>🚕 Uber estimado</label><input type="text" id="ef-uber" placeholder="~€8"></div>
+    <div class="ef"><label>📍 Google Maps URL</label><input type="url" id="ef-m" placeholder="https://maps.google.com/..."></div>
+    <div class="ef"><label>📷 Instagram (sem @)</label><input type="text" id="ef-i" placeholder="nomedobar"></div>
+    <div class="ef"><label>🌐 Site oficial</label><input type="url" id="ef-w" placeholder="https://..."></div>
+    <div class="eacts">
+      <div class="erow"><button class="eab eab-del" onclick="deleteSlot()">🗑️ Deletar atividade</button></div>
+      <div class="erow">
+        <button class="eab eab-cancel" onclick="closeEdit()">Cancelar</button>
+        <button class="eab eab-save" onclick="saveSlot()">Salvar ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
-const C=[
+const ORIG=[
 {id:'lis',flag:'🇵🇹',name:'Lisboa',short:'LIS',dates:'23–27 abr',
- hero:'linear-gradient(135deg,#E8623A,#F7A35C)',he:'⚓ 🏛️ 🚃',
- work:'Juan: 08:00–16:00 (= 09:00–17:00 AMS)',
+ c1:'#E8623A',c2:'#F7A35C',cl:'rgba(232,98,58,.12)',
+ photo:'https://source.unsplash.com/featured/800x450/?lisbon,tram,alfama',
+ work:'Juan: 08:00–16:00 em Lisboa (= 09:00–17:00 AMS)',
  accom:{icon:'🏘️',name:'Airbnb Lisboa · Alfama',addr:'Bairro de Alfama, Lisboa, Portugal',in:'22 abr · 15:00',out:'27 abr · 12:00',
+   note:'⚠️ Voo 27/abr às 07:10 → acordar 05:00 · Koningsdag = Juan tem folga holandesa!',
    link:'https://www.airbnb.com.br/trips/v1/reservation-details/ro/RESERVATION2_CHECKIN/HM3R9HHHXJ',
-   map:'https://maps.google.com/?q=38.73148727416992,-9.13370132446289',
-   note:'⚠️ Voo 27/abr 07:10 → acordar 05:00 · Koningsdag = Juan tem folga!'},
+   map:'https://maps.google.com/?q=38.73148727416992,-9.13370132446289'},
  food:[
-  {e:'🐟',n:'Sardinhas assadas',d:'Grelhadas na brasa com limão. O prato símbolo de Lisboa!',ok:1},
-  {e:'🥐',n:'Pastel de nata',d:'Com canela e açúcar — Manteigaria ou Pastéis de Belém (o original!)',ok:1},
-  {e:'🥩',n:'Bifana',d:'Sanduíche de lombo de porco temperado — barato e delicioso',ok:1},
-  {e:'🦆',n:'Arroz de pato',d:'Arroz assado com pato desfiado. Imperdível em qualquer tasca!',ok:1},
-  {e:'🍲',n:'Caldo verde',d:'Sopa de couve portuguesa com chouriço — clássica',ok:1},
-  {e:'🍹',n:'Ginjinha',d:'Licor de ginja num copinho de chocolate — tomar na rua!',ok:1},
-  {e:'🥩',n:'Prego no pão',d:'Sanduíche de bife fino marinado — simples e suculento',ok:1},
+  {e:'🐟',n:'Sardinhas assadas',d:'Grelhadas na brasa com limão. O prato símbolo de Lisboa!',img:'https://source.unsplash.com/featured/132x82/?grilled+sardines+fish',ok:1},
+  {e:'🥐',n:'Pastel de nata',d:'Com canela e açúcar — Manteigaria ou o original de Belém (1837!)',img:'https://source.unsplash.com/featured/132x82/?egg+tart+custard+pastry',ok:1},
+  {e:'🥩',n:'Bifana',d:'Sanduíche de lombo de porco marinado. Barato e delicioso!',img:'https://source.unsplash.com/featured/132x82/?pork+sandwich+bread',ok:1},
+  {e:'🦆',n:'Arroz de pato',d:'Arroz assado com pato desfiado. Imperdível em qualquer tasca!',img:'https://source.unsplash.com/featured/132x82/?duck+rice+portuguese',ok:1},
+  {e:'🍲',n:'Caldo verde',d:'Sopa de couve com chouriço. Clássica e aconchegante.',img:'https://source.unsplash.com/featured/132x82/?green+soup+portuguese',ok:1},
+  {e:'🍹',n:'Ginjinha',d:'Licor de ginja num copinho de chocolate — tomar na rua!',img:'https://source.unsplash.com/featured/132x82/?cherry+liqueur+drink',ok:1},
+  {e:'🥩',n:'Prego no pão',d:'Sanduíche de bife fino marinado. Simples e suculento.',img:'https://source.unsplash.com/featured/132x82/?beef+steak+sandwich',ok:1},
  ],
  days:[
   {d:'Qui 23 abr',tp:'work',ti:'Higor chega! Reencontro ❤️',sl:[
-   {t:'08:00',n:'Juan trabalha',tg:'work'},
-   {t:'13:20',n:'Higor chega ao apartamento',desc:'Juan ainda trabalhando — se instalar, sentir o ar europeu pela 1ª vez.',tg:'tip',ic:'🏨'},
-   {t:'14:00',n:'Almoço juntos — pausa rápida',desc:'Primeiro momento a dois depois do voo longo.',tg:'food',ic:'🍽️'},
-   {t:'16:00',n:'Juan termina 🎉',tg:'work'},
-   {t:'16:30',n:'Bairro Alto + Príncipe Real a pé',desc:'Ruas de paralelepípedo, azulejos, mirantes inesperados. A Lisboa mais fotogênica.',tg:'tip',ic:'🌆',m:'https://maps.google.com/?q=Bairro+Alto+Lisboa'},
-   {t:'17:30',n:'O Mundo Fantástico da Sardinha 🛍️',desc:'Souvenirs de sardinha personalizados — cada lata tem um ano e design único. Chiado, perto da Manteigaria!',tg:'tip',ic:'🐟',m:'https://maps.google.com/?q=O+Mundo+Fantastico+da+Sardinha+Portuguesa+Lisboa'},
-   {t:'18:00',n:'Pastéis de Nata — Manteigaria',desc:'Fim da tarde = fila pequena. Fresquinhos, saídos do forno, com canela e açúcar. Rito de passagem em Lisboa! @manteigaria_oficial',tg:'food',ic:'🥐',m:'https://maps.google.com/?q=Manteigaria+Lisboa',i:'manteigaria_oficial'},
-   {t:'20:00',n:'Jantar de reencontro ❤️',tg:'food',ic:'🍽️'},
+   {tg:'work',t:'08:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'tip',t:'13:20',n:'Higor chega ao apartamento',ic:'🏨',desc:'Juan ainda trabalhando — se instalar, sentir o ar europeu pela primeira vez.',meta:{uber:'~€25 do aeroporto'}},
+   {tg:'food',t:'14:00',n:'Almoço juntos — pausa do Juan',ic:'🍽️',desc:'Primeiro momento a dois depois do voo longo.',m:'https://maps.google.com/?q=Alfama+Lisboa'},
+   {tg:'work',t:'16:00',n:'Juan termina 🎉',ic:'💻'},
+   {tg:'tip',t:'16:30',n:'Bairro Alto + Príncipe Real',ic:'🌆',desc:'Ruas de paralelepípedo, azulejos, mirantes inesperados. A Lisboa mais fotogênica.',meta:{walk:'a pé do apartamento'},m:'https://maps.google.com/?q=Bairro+Alto+Lisboa'},
+   {tg:'tip',t:'17:30',n:'O Mundo Fantástico da Sardinha 🛍️',ic:'🐟',desc:'Latas de sardinha personalizadas — cada lata tem um ano e design único. Chiado, perto da Manteigaria.',meta:{walk:'5min do Bairro Alto'},m:'https://maps.google.com/?q=O+Mundo+Fantastico+da+Sardinha+Lisboa'},
+   {tg:'food',t:'18:00',n:'Pastéis de Nata — Manteigaria',ic:'🥐',desc:'Fresquinhos do forno, com canela e açúcar. Rito de passagem em Lisboa!',meta:{price:'€1.30/unidade',walk:'2min'},m:'https://maps.google.com/?q=Manteigaria+Lisboa',i:'manteigaria_oficial'},
+   {tg:'food',t:'20:00',n:'Jantar de reencontro ❤️',ic:'🍽️',m:'https://maps.google.com/?q=Alfama+restaurante+Lisboa'},
   ]},
-  {d:'Sex 24 abr',tp:'work',ti:'Azulejo solo + Alfama + Fado ♪',sl:[
-   {t:'08:00',n:'Juan trabalha',tg:'work'},
-   {t:'09:00',n:'Café da manhã lento juntos',tg:'food',ic:'☕'},
-   {t:'10:30',n:'Higor: Museu Nacional do Azulejo',desc:'R. Me. Deus 4 · ~€5 · Painéis do séc XVII que contam toda a história de Portugal em azulejo. Um dos museus mais belos do país.',tg:'book',ic:'🏛️',m:'https://maps.google.com/?q=Museu+Nacional+do+Azulejo+Lisboa'},
-   {t:'',n:'☔ Se chover: Oceanário de Lisboa',desc:'€22.50 · Maior aquário da Europa, vista sobre o Tejo. Perfeito em dia de chuva! Comprar online.',tg:'tip',ic:'🐠',m:'https://maps.google.com/?q=Oceanário+Lisboa',w:'https://tickets.oceanario.pt/?language=en'},
-   {t:'13:00',n:'Almoço juntos (pausa do Juan)',tg:'food',ic:'🍽️'},
-   {t:'16:00',n:'Juan termina ✓',tg:'work'},
-   {t:'16:30',n:'Bonde linha 28 juntos',desc:'€6/pessoa · partir de Martim Moniz, percurso histórico por Alfama. Ir antes das 17h = menos turistas.',tg:'book',ic:'🚃',m:'https://maps.google.com/?q=Tram+28+Lisboa'},
-   {t:'18:30',n:'Miradouro de Santa Luzia',desc:'Pôr do sol com vista panorâmica do Tejo. Levar vinho 🍷',tg:'tip',ic:'🌅',m:'https://maps.google.com/?q=Miradouro+de+Santa+Luzia+Lisboa'},
-   {t:'20:30',n:'Tasca + Fado ao vivo 🎭',desc:'RESERVAR ANTECIPADO! A Baiuca, Mesa de Frades ou Sr. Vinho. A experiência mais especial de Lisboa.',tg:'book',ic:'🎭',m:'https://maps.google.com/?q=Fado+Alfama+Lisboa'},
+  {d:'Sex 24 abr',tp:'work',ti:'Azulejo solo + Oceanário com Juan 🐠 + Fado ♪',sl:[
+   {tg:'work',t:'08:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'food',t:'09:00',n:'Café da manhã lento juntos',ic:'☕',desc:'Croissant, café, conversa. Sem pressa.'},
+   {tg:'book',t:'10:30',n:'Higor solo: Museu Nacional do Azulejo',ic:'🏛️',desc:'R. Me. Deus 4 · Painéis do séc XVII que contam toda a história de Portugal em azulejo. Um dos museus mais belos do país.',meta:{price:'~€5',metro:'Linha Verde → Chelas',uber:'~€8 do centro'},m:'https://maps.google.com/?q=Museu+Nacional+do+Azulejo+Lisboa',img:'https://source.unsplash.com/featured/400x130/?blue+tiles+azulejo+pattern'},
+   {tg:'food',t:'13:00',n:'Almoço juntos (pausa do Juan)',ic:'🍽️'},
+   {tg:'work',t:'16:00',n:'Juan termina ✓',ic:'💻'},
+   {tg:'book',t:'16:30',n:'Oceanário de Lisboa — juntos! 🐠',ic:'🐠',desc:'€22.50/pessoa · O maior aquário da Europa, vista sobre o Tejo. Parque das Nações. ~2h de programa. Comprar online!',meta:{price:'€22.50/pessoa',metro:'Linha Vermelha → Oriente (direto)',walk:'5min da estação Oriente'},m:'https://maps.google.com/?q=Oceanário+Lisboa',w:'https://tickets.oceanario.pt/?language=en',img:'https://source.unsplash.com/featured/400x130/?aquarium+fish+ocean+blue'},
+   {tg:'book',t:'19:30',n:'Bonde linha 28 juntos',ic:'🚃',desc:'€6/pessoa · Partir de Martim Moniz por Alfama e Graça. No fim da tarde para o pôr do sol!',meta:{price:'€6/pessoa',metro:'Partir de Martim Moniz'},m:'https://maps.google.com/?q=Tram+28+Lisboa'},
+   {tg:'tip',t:'21:00',n:'Miradouro de Santa Luzia + vinho 🍷',ic:'🌅',desc:'Vista panorâmica de Alfama e do Tejo. Levar uma garrafa!',meta:{walk:'a pé de Alfama'},m:'https://maps.google.com/?q=Miradouro+de+Santa+Luzia+Lisboa'},
+   {tg:'book',t:'22:00',n:'Tasca + Fado ao vivo 🎭',ic:'🎭',desc:'RESERVAR ANTECIPADO! A Baiuca, Mesa de Frades ou Sr. Vinho. A experiência mais especial de Lisboa.',meta:{price:'€30-50 com jantar'},m:'https://maps.google.com/?q=Fado+Alfama+Lisboa'},
   ]},
-  {d:'Sáb 25 abr',tp:'free',ti:'Dia da Liberdade 🇵🇹 — Sintra + MAAT + Belém',
-   route:'🚶 Rota Sintra: Estação → Pena → Castelo Mouros (10 min) → Regaleira (20 min). Volta: parar em Belém!',sl:[
-   {t:'09:00',n:'Trem para Sintra (Estação do Rossio)',desc:'~40 min · €2.45/pessoa · Comprar no app CP.',tg:'book',ic:'🚆',m:'https://maps.google.com/?q=Estação+do+Rossio+Lisboa',w:'https://www.cp.pt'},
-   {t:'10:00',n:'Palácio Nacional da Pena ⭐',desc:'O mais icônico de Sintra — colorido, exuberante, romântico. Vista de toda a costa. COMPRAR ONLINE! @palaciosdacintra',tg:'book',ic:'🏰',m:'https://maps.google.com/?q=Palácio+da+Pena+Sintra',i:'palaciosdacintra',w:'https://www.parquesdesintra.pt'},
-   {t:'11:30',n:'Castelo dos Mouros',desc:'Muralhas medievais do séc X com vista 360°. €8 · 10 min a pé do Pena.',tg:'book',ic:'🏰',m:'https://maps.google.com/?q=Castelo+dos+Mouros+Sintra'},
-   {t:'13:00',n:'Almoço em Sintra vila',desc:'Pastel de feijão + Travesseiro de Sintra. Não sair sem provar os dois!',tg:'food',ic:'🍽️'},
-   {t:'14:30',n:'Quinta da Regaleira ⭐',desc:'Jardins místicos e o poço iniciático de 27m. Uma das experiências mais únicas de Portugal.',tg:'book',ic:'🏰',m:'https://maps.google.com/?q=Quinta+da+Regaleira+Sintra',w:'https://www.regaleira.pt'},
-   {t:'16:30',n:'Volta a Lisboa → Belém',desc:'Trem + Uber ou ônibus 727 (~15 min).',tg:'tip',ic:'🚌'},
-   {t:'17:15',n:'MAAT — Arte, Arq. e Tecnologia',desc:'€8 · Quarta–segunda 10h–19h (FECHADO terças!). Av. Brasília — à beira do Tejo, em Belém. Arte contemporânea e arquitetura deslumbrante.',tg:'book',ic:'🏛️',m:'https://maps.google.com/?q=MAAT+Lisboa',w:'https://maat.pt/en/plan-a-visit'},
-   {t:'18:30',n:'Pastéis de Belém ⭐ O ORIGINAL',desc:'Rua de Belém 84 — receita secreta desde 1837. Quente com canela e açúcar em pó. Nenhum outro é igual! @pasteisdebelem',tg:'food',ic:'🥐',m:'https://maps.google.com/?q=Pastéis+de+Belém',i:'pasteisdebelem',w:'https://pasteisdebelem.pt'},
-   {t:'19:00',n:'Torre de Belém + Mosteiro dos Jerónimos',desc:'Ao entardecer com o Tejo dourado. De graça, de fora. UNESCO.',tg:'tip',ic:'🗼',m:'https://maps.google.com/?q=Torre+de+Belém'},
-   {t:'21:00',n:'Jantar — dia inesquecível! 🎉',tg:'food',ic:'🍽️'},
+  {d:'Sáb 25 abr',tp:'free',ti:'Dia da Liberdade 🇵🇹 — Sintra + MAAT + Belém',route:'🚶 Sintra: Rossio → Pena → Castelo Mouros (10min a pé) → Regaleira (20min). Tarde: Uber para Belém → MAAT + Pastéis originais + Torre.',sl:[
+   {tg:'book',t:'09:00',n:'Trem para Sintra',ic:'🚆',desc:'Estação do Rossio — ~40 min de viagem.',meta:{price:'€2.45/pessoa',metro:'Linha Sintra (CP) · Rossio'},m:'https://maps.google.com/?q=Estação+do+Rossio+Lisboa',w:'https://www.cp.pt'},
+   {tg:'book',t:'10:00',n:'Palácio Nacional da Pena ⭐',ic:'🏰',desc:'O mais icônico de Sintra — colorido, exuberante, romântico. Vista de toda a Costa de Lisboa. COMPRAR ONLINE!',meta:{price:'€14 (exterior €7.50)',walk:'20min ou teleférico €3.80'},m:'https://maps.google.com/?q=Palácio+da+Pena+Sintra',i:'palaciosdacintra',w:'https://www.parquesdesintra.pt',img:'https://source.unsplash.com/featured/400x130/?pena+palace+sintra+colorful'},
+   {tg:'book',t:'11:30',n:'Castelo dos Mouros',ic:'🏰',desc:'Muralhas medievais do séc X com vista 360°.',meta:{price:'€8 (combinado c/ Pena €21)',walk:'10min a pé do Pena'},m:'https://maps.google.com/?q=Castelo+dos+Mouros+Sintra'},
+   {tg:'food',t:'13:00',n:'Almoço em Sintra vila',ic:'🍽️',desc:'OBRIGATÓRIO: Pastel de feijão + Travesseiro de Sintra. Não sair sem provar os dois!',meta:{price:'~€2-4/cada'}},
+   {tg:'book',t:'14:30',n:'Quinta da Regaleira ⭐',ic:'🌀',desc:'Jardins místicos e o poço iniciático de 27m — símbolo maçônico único. Uma das experiências mais singulares de Portugal.',meta:{price:'€8',walk:'20min da estação'},m:'https://maps.google.com/?q=Quinta+da+Regaleira+Sintra',w:'https://www.regaleira.pt',img:'https://source.unsplash.com/featured/400x130/?regaleira+sintra+garden+mystical'},
+   {tg:'tip',t:'16:30',n:'Volta a Lisboa → Uber para Belém',ic:'🚌',desc:'Trem de volta para Rossio + Uber até Belém (~15 min).',meta:{uber:'~€10 do Rossio para Belém'}},
+   {tg:'book',t:'17:15',n:'MAAT — Museu Arte, Arq. e Tecnologia',ic:'🏛️',desc:'€8 · Quarta–segunda 10h–19h (FECHADO terças!). Av. Brasília, à beira do Tejo. Arte contemporânea e arquitetura deslumbrante.',meta:{price:'€8',walk:'5min da Torre de Belém'},m:'https://maps.google.com/?q=MAAT+Lisboa',w:'https://maat.pt/en/plan-a-visit',img:'https://source.unsplash.com/featured/400x130/?contemporary+art+museum+architecture+river'},
+   {tg:'food',t:'18:30',n:'Pastéis de Belém ⭐ O ORIGINAL',ic:'🥐',desc:'Rua de Belém 84 — receita secreta desde 1837. Quente, com canela e açúcar em pó. Nenhum outro é igual!',meta:{price:'€1.50/unidade',walk:'5min do MAAT'},m:'https://maps.google.com/?q=Pastéis+de+Belém',i:'pasteisdebelem',img:'https://source.unsplash.com/featured/400x130/?custard+tart+pastry+egg'},
+   {tg:'tip',t:'19:15',n:'Torre de Belém + Jerónimos',ic:'🗼',desc:'Ao entardecer com o Tejo dourado — de graça, de fora. UNESCO.',meta:{price:'gratuito (exterior)',walk:'5min dos Pastéis'},m:'https://maps.google.com/?q=Torre+de+Belém'},
+   {tg:'food',t:'21:00',n:'Jantar — dia absolutamente inesquecível! 🎉',ic:'🍽️'},
   ]},
   {d:'Dom 26 abr',tp:'birthday',ti:'🎂 ANIVERSÁRIO DE HIGOR EM LISBOA!',sl:[
-   {t:'09:30',n:'Café especial de aniversário ❤️',desc:'Juan escolhe o melhor café de Lisboa para começar o dia!',tg:'food',ic:'☕'},
-   {t:'10:00',n:'LX Factory — Sunday Market ⭐',desc:'Rua Rodrigues de Faria 103 · MELHOR aos domingos (10h–20h)! Vintage, design, gastronomia, vinil, brechó. O lugar mais cool de Lisboa. @lxfactory',tg:'tip',ic:'🎪',m:'https://maps.google.com/?q=LX+Factory+Lisboa',i:'lxfactory'},
-   {t:'12:30',n:'Almoço de aniversário — surpresa Juan ❤️',desc:'Juan reserva mesa especial em Alfama. Uma das recordações mais bonitas!',tg:'food',ic:'🎂'},
-   {t:'14:30',n:'Castelo de São Jorge',desc:'€8.50 · Muralhas medievais com vista 360° de Lisboa. O ponto mais alto e panorâmico da cidade.',tg:'book',ic:'🏰',m:'https://maps.google.com/?q=Castelo+de+São+Jorge+Lisboa'},
-   {t:'16:00',n:'Catedral da Sé + vielas de Alfama',desc:'Gótica, gratuita. Vielas de paralelepípedo, azulejos, gatos — o coração histórico de Lisboa.',tg:'tip',ic:'⛪',m:'https://maps.google.com/?q=Catedral+da+Sé+Lisboa'},
-   {t:'17:00',n:'Jardim Gulbenkian + CAM — GRÁTIS ❤️',desc:'GRATUITO aos domingos a partir das 14h! Museu de Arte Moderna + jardim botânico com lago, patos e flores. Passeio perfeito de aniversário.',tg:'tip',ic:'🌿',m:'https://maps.google.com/?q=Fundação+Gulbenkian+Lisboa',w:'https://gulbenkian.pt'},
-   {t:'21:00',n:'🎂 Jantar especial de aniversário',desc:'O melhor restaurante de Lisboa — Juan planeja a surpresa! Uma noite inesquecível. ❤️',tg:'food',ic:'🎂'},
+   {tg:'food',t:'09:30',n:'Café especial de aniversário ❤️',ic:'☕',desc:'Juan escolhe o melhor café de Lisboa!'},
+   {tg:'tip',t:'10:00',n:'LX Factory — Sunday Market ⭐',ic:'🎪',desc:'Rua Rodrigues de Faria 103 · MELHOR aos domingos (10h–20h)! Vintage, design, gastronomia, vinil, brechó. O lugar mais cool de Lisboa.',meta:{price:'entrada gratuita',metro:'Linha Vermelha · Alcântara-Mar',uber:'~€7 de Alfama'},m:'https://maps.google.com/?q=LX+Factory+Lisboa',i:'lxfactory',img:'https://source.unsplash.com/featured/400x130/?vintage+market+street+food+colorful'},
+   {tg:'food',t:'12:30',n:'Almoço de aniversário — surpresa Juan ❤️',ic:'🎂',desc:'Juan reserva mesa especial em Alfama. Uma das recordações mais bonitas do ano!',meta:{price:'~€30-50/pessoa (especial!)'}},
+   {tg:'book',t:'14:30',n:'Castelo de São Jorge',ic:'🏰',desc:'€8.50 · Muralhas medievais com vista 360° de Lisboa.',meta:{price:'€8.50',walk:'em Alfama'},m:'https://maps.google.com/?q=Castelo+de+São+Jorge+Lisboa',img:'https://source.unsplash.com/featured/400x130/?lisbon+castle+panorama+view'},
+   {tg:'tip',t:'16:00',n:'Catedral da Sé + vielas de Alfama',ic:'⛪',desc:'Catedral gótica — entrada gratuita. Vielas de paralelepípedo, azulejos, gatos. O coração histórico.',meta:{price:'gratuito',walk:'5min do Castelo'},m:'https://maps.google.com/?q=Catedral+da+Sé+Lisboa'},
+   {tg:'tip',t:'17:00',n:'Jardim Gulbenkian + CAM — GRÁTIS ❤️',ic:'🌿',desc:'GRATUITO aos domingos a partir das 14h! Museu + jardim botânico com lago e patos.',meta:{price:'GRÁTIS aos domingos >14h!',metro:'L. Amarela/Azul · São Sebastião',uber:'~€7 de Alfama'},m:'https://maps.google.com/?q=Fundação+Gulbenkian+Lisboa',w:'https://gulbenkian.pt'},
+   {tg:'food',t:'21:00',n:'🎂 Jantar especial de aniversário',ic:'🎂',desc:'O melhor restaurante de Lisboa — Juan planeja a surpresa! Uma noite inesquecível. ❤️',meta:{price:'~€50-80/pessoa (o melhor!)'}},
   ]},
   {d:'Seg 27 abr',tp:'travel',ti:'Koningsdag 🇳🇱 + Voo → Málaga ✈️',sl:[
-   {t:'05:00',n:'Acordar — dormir cedo na noite anterior!',tg:'tip',ic:'⏰'},
-   {t:'07:10',n:'Voo LIS → AGP',desc:'1h20 · Koningsdag = Juan tem folga holandesa! Chegar no aeroporto às 05:45.',tg:'',ic:'✈️'},
-   {t:'09:30',n:'Chegada em Málaga ☀️ + pegar o carro 🚗',desc:'Retirar carro alugado no aeroporto — começa a aventura! CNH brasileira válida para turistas.',tg:'car',ic:'🚗'},
+   {tg:'tip',t:'05:00',n:'Acordar',ic:'⏰',desc:'Dormir cedo na noite anterior!'},
+   {tg:'',t:'07:10',n:'Voo LIS → AGP ✈️',ic:'✈️',desc:'1h20 de voo. Koningsdag = Juan tem folga holandesa!',meta:{price:'já adquirido',uber:'~€15 táxi ao aeroporto'}},
+   {tg:'car',t:'09:30',n:'Chegada + Pegar o carro 🚗',ic:'🚗',desc:'Retirar carro no aeroporto — CNH brasileira válida na Espanha.',meta:{price:'~€30-40/dia',walk:'balcão no próprio aeroporto'}},
   ]},
  ]},
 
 {id:'agp',flag:'🌞',name:'Málaga',short:'AGP',dates:'27–30 abr',
- hero:'linear-gradient(135deg,#F7A35C,#FFD166)',he:'🌞 🏖️ 💃',
- work:'🎉 Férias completas! Carro alugado dias 28 e 29 abr 🚗',
+ c1:'#D97706',c2:'#FCD34D',cl:'rgba(217,119,6,.12)',
+ photo:'https://source.unsplash.com/featured/800x450/?malaga,spain,mediterranean',
+ work:'🎉 Férias completas! Carro alugado dias 28 e 29/abr 🚗',
  accom:{icon:'🏨',name:'Hotel Málaga · Centro Histórico',addr:'Centro Histórico de Málaga, Andaluzia, Espanha',in:'27 abr · 15:00',out:'30 abr · 11:00',
-   link:'https://www.booking.com/Share-xCg2EI9',map:'https://maps.google.com/?q=Malaga+centro',
-   note:'⚠️ Check-out 30/abr 11:00 · Devolver carro → Ônibus para Madrid 12:00'},
+   note:'⚠️ Check-out 30/abr às 11:00 · Devolver carro no aeroporto → Ônibus para Madrid às 12:00',
+   link:'https://www.booking.com/Share-xCg2EI9',map:'https://maps.google.com/?q=Malaga+centro'},
  food:[
-  {e:'🐟',n:'Espeto de sardinas ⭐',d:'Sardinhas na brasa em varas de bambu na praia. O prato símbolo de Málaga! PODE COMER!',ok:1},
-  {e:'🍆',n:'Berenjenas con miel',d:'Berinjela frita com mel de cana — tapa mais famosa de Málaga',ok:1},
-  {e:'🥚',n:'Plato de los montes',d:'Ovos fritos com chorizo, morcilla, pimentão e batatas',ok:1},
-  {e:'🫙',n:'Ajoblanco',d:'Sopa fria de amêndoa e alho. Refrescante e única!',ok:1},
-  {e:'🍹',n:'Tinto de verano',d:'Vinho tinto com soda de limão — mais popular que sangria no sul',ok:1},
-  {e:'🍩',n:'Churros — Casa Aranda',d:'Desde 1932! O clássico de Málaga com chocolate espesso',ok:1},
-  {e:'🐟',n:'Fritura de pescado',d:'Pedir "solo pescado, sin mariscos" para garantir que não tem frutos do mar',warn:1},
+  {e:'🐟',n:'Espeto de sardinas ⭐',d:'Sardinhas na brasa em varas de bambu na praia. O prato símbolo de Málaga! PODE COMER!',img:'https://source.unsplash.com/featured/132x82/?grilled+sardines+beach',ok:1},
+  {e:'🍆',n:'Berenjenas con miel',d:'Berinjela frita com mel de cana — a tapa mais famosa de Málaga',img:'https://source.unsplash.com/featured/132x82/?fried+eggplant+honey',ok:1},
+  {e:'🥚',n:'Plato de los montes',d:'Ovos fritos com chorizo, morcilla, pimentão e batatas',img:'https://source.unsplash.com/featured/132x82/?spanish+eggs+breakfast',ok:1},
+  {e:'🫙',n:'Ajoblanco',d:'Sopa fria de amêndoa e alho. Refrescante e única!',img:'https://source.unsplash.com/featured/132x82/?white+gazpacho+almond+soup',ok:1},
+  {e:'🍹',n:'Tinto de verano',d:'Vinho tinto com soda de limão — mais popular que sangria no sul',img:'https://source.unsplash.com/featured/132x82/?red+wine+summer+spain',ok:1},
+  {e:'🍩',n:'Churros — Casa Aranda',d:'Desde 1932! Churros crocantes com chocolate espesso.',img:'https://source.unsplash.com/featured/132x82/?churros+chocolate+hot',ok:1},
+  {e:'🍚',n:'Paella — SEM camarão!',d:'Pedir paella valenciana (frango+coelho) ou arroz a banda. Sempre dizer: "sin gambas, sin mariscos"!',img:'https://source.unsplash.com/featured/132x82/?paella+rice+spain+saffron',warn:1},
+  {e:'🐟',n:'Fritura de pescado',d:'Peixe frito variado. Pedir "solo pescado, sin mariscos".',img:'https://source.unsplash.com/featured/132x82/?fried+fish+spain',warn:1},
  ],
  days:[
   {d:'Seg 27 abr',tp:'free',ti:'Chegada + Centro + Alcazaba ☀️',sl:[
-   {t:'09:30',n:'Aterrissar + retirar carro 🚗',tg:'car',ic:'🚗'},
-   {t:'10:30',n:'The Cereal Boom Coffee',desc:'Café instagramável — granolas artesanais, bowls, smoothies. @thecerealboom',tg:'food',ic:'☕',m:'https://maps.google.com/?q=The+Cereal+Boom+Malaga',i:'thecerealboom'},
-   {t:'11:30',n:'Mercado de Atarazanas',desc:'Mercado histórico com vitral gótico árabe. Provar jamón, azeitonas, queijos, tapas. Mais animado pela manhã!',tg:'food',ic:'🎪',m:'https://maps.google.com/?q=Mercado+de+Atarazanas+Malaga'},
-   {t:'13:30',n:'Check-in hotel',tg:'',ic:'🏨'},
-   {t:'15:30',n:'Centro histórico + Catedral',desc:'Catedral sem a 2ª torre — faltou verba! Calle Marqués de Larios: a mais elegante da cidade.',tg:'tip',ic:'⛪',m:'https://maps.google.com/?q=Catedral+de+Malaga'},
-   {t:'17:30',n:'Alcazaba de Málaga',desc:'Fortaleza moura séc XI · €3.50 · Vista incrível do porto e do Mediterrâneo.',tg:'book',ic:'🏰',m:'https://maps.google.com/?q=Alcazaba+Malaga'},
-   {t:'20:30',n:'Casa Aranda — churros históricos',desc:'Desde 1932 · Calle Herrería del Rey 3 · Churros crocantes + chocolate quente espesso.',tg:'food',ic:'🍩',m:'https://maps.google.com/?q=Casa+Aranda+Malaga'},
+   {tg:'car',t:'09:30',n:'Aterrissar + retirar carro 🚗',ic:'🚗',desc:'Retirar carro no aeroporto. Parking no hotel ou centro.',meta:{price:'~€2-5/h parking centro'}},
+   {tg:'food',t:'10:30',n:'The Cereal Boom Coffee',ic:'☕',desc:'Café instagramável — granolas artesanais, bowls, smoothies.',meta:{price:'~€8-12',walk:'centro'},m:'https://maps.google.com/?q=The+Cereal+Boom+Malaga',i:'thecerealboom'},
+   {tg:'food',t:'11:30',n:'Mercado de Atarazanas',ic:'🎪',desc:'Mercado histórico com vitral gótico árabe. Provar jamón, azeitonas, queijos, tapas.',meta:{price:'entrada gratuita',walk:'centro histórico'},m:'https://maps.google.com/?q=Mercado+de+Atarazanas+Malaga'},
+   {tg:'',t:'13:30',n:'Check-in hotel',ic:'🏨'},
+   {tg:'tip',t:'15:30',n:'Centro histórico + Catedral',ic:'⛪',desc:'A catedral sem a 2ª torre — "La Manquita". Calle Marqués de Larios: a mais elegante da cidade.',meta:{price:'gratuito (exterior)',walk:'no centro'},m:'https://maps.google.com/?q=Catedral+de+Malaga'},
+   {tg:'book',t:'17:30',n:'Alcazaba de Málaga',ic:'🏰',desc:'Fortaleza moura do séc XI — vista incrível do porto e do Mediterrâneo.',meta:{price:'€3.50',walk:'no centro'},m:'https://maps.google.com/?q=Alcazaba+Malaga',img:'https://source.unsplash.com/featured/400x130/?alcazaba+malaga+moorish+castle'},
+   {tg:'food',t:'20:30',n:'Casa Aranda — churros históricos',ic:'🍩',desc:'Desde 1932 · Calle Herrería del Rey 3 · Churros crocantes + chocolate quente espesso.',meta:{price:'~€3-5 por pessoa',walk:'no centro'},m:'https://maps.google.com/?q=Casa+Aranda+Malaga'},
   ]},
   {d:'Ter 28 abr',tp:'free',ti:'🚗 Pompidou + El Soho + Mijas Pueblo + Flamenco',sl:[
-   {t:'',n:'🚗 Dia com carro alugado',desc:'Carro disponível o dia todo. Estacionar no Centre Pompidou ou centro.',tg:'car',ic:'🚗'},
-   {t:'10:00',n:'Centre Pompidou Málaga',desc:'Arte moderna — filial única do Pompidou fora de Paris. Cubo colorido no porto.',tg:'book',ic:'🏛️',m:'https://maps.google.com/?q=Centre+Pompidou+Malaga',w:'https://centrepompidou-malaga.eu'},
-   {t:'12:00',n:'Bairro El Soho',desc:'10 min a pé do Pompidou! Murais gigantes, galerias, ateliês, cafés. O bairro mais artístico de Málaga.',tg:'tip',ic:'🎨',m:'https://maps.google.com/?q=Soho+Malaga'},
-   {t:'13:30',n:'🚗 Drive para Mijas Pueblo (~30 min)',desc:'Pueblo branco nas montanhas a 30km. Vistas do Mediterrâneo, burros de passeio, arquitetura andaluza típica. A Espanha que você imagina!',tg:'car',ic:'🚗',m:'https://maps.google.com/?q=Mijas+Pueblo'},
-   {t:'15:30',n:'Passeio em Mijas Pueblo',desc:'Ruas brancas, Plaza de Toros oval (única no mundo!), miradouro com vista do mar. Perfeito por 1h30.',tg:'tip',ic:'🌿',m:'https://maps.google.com/?q=Mijas+Pueblo+mirador'},
-   {t:'17:30',n:'🚗 Volta para Málaga',tg:'car',ic:'🚗'},
-   {t:'20:30',n:'Espetáculo de Flamenco 💃',desc:'RESERVAR ANTECIPADO! Kelipé ou Peña Juan Breva. Emocionante, visceral, absolutamente imperdível.',tg:'book',ic:'💃',m:'https://maps.google.com/?q=Flamenco+Malaga'},
+   {tg:'car',t:'',n:'🚗 Dia com carro alugado',ic:'🚗',desc:'Carro disponível o dia todo. Parking no Pompidou ou centro.',meta:{price:'carro incluído'}},
+   {tg:'book',t:'10:00',n:'Centre Pompidou Málaga',ic:'🏛️',desc:'Arte moderna — filial única do Pompidou fora de Paris. Cubo colorido no porto.',meta:{price:'€9',walk:'2min do porto'},m:'https://maps.google.com/?q=Centre+Pompidou+Malaga',w:'https://centrepompidou-malaga.eu',img:'https://source.unsplash.com/featured/400x130/?modern+art+museum+contemporary'},
+   {tg:'tip',t:'12:00',n:'Bairro El Soho',ic:'🎨',desc:'10min a pé do Pompidou! Murais gigantes, galerias, ateliês, cafés. O bairro mais artístico de Málaga.',meta:{price:'gratuito',walk:'10min do Pompidou'},m:'https://maps.google.com/?q=Soho+Malaga'},
+   {tg:'car',t:'13:30',n:'🚗 Drive para Mijas Pueblo (~30 min)',ic:'🚗',desc:'Pueblo branco nas montanhas a 30km. Vistas do Mediterrâneo, burros de passeio, arquitetura andaluza típica.',meta:{price:'30min de drive',walk:'estacionar ~€1/h'},m:'https://maps.google.com/?q=Mijas+Pueblo',img:'https://source.unsplash.com/featured/400x130/?white+village+andalucia+spain'},
+   {tg:'tip',t:'15:30',n:'Passeio em Mijas Pueblo',ic:'🌿',desc:'Ruas brancas, Plaza de Toros oval (única!), miradouro com vista do Mediterrâneo. ~1h30.',meta:{price:'gratuito',walk:'tudo a pé'},m:'https://maps.google.com/?q=Mijas+Pueblo+mirador'},
+   {tg:'car',t:'17:30',n:'🚗 Volta para Málaga',ic:'🚗',meta:{price:'30min de drive'}},
+   {tg:'book',t:'20:30',n:'Espetáculo de Flamenco 💃',ic:'💃',desc:'RESERVAR ANTECIPADO! Kelipé ou Peña Juan Breva. Emocionante, visceral, absolutamente imperdível.',meta:{price:'€25-40/pessoa',walk:'no centro'},m:'https://maps.google.com/?q=Flamenco+Malaga'},
   ]},
-  {d:'Qua 29 abr',tp:'free',ti:'🚗 RONDA DE CARRO — 45 minutos!',sl:[
-   {t:'',n:'🚗 Dia com carro — Ronda!',desc:'De carro = ~45 min vs 1h30 de ônibus. Muito mais liberdade! Parking perto do Puente Nuevo ~€1-2/h. Paisagem da Sierra de las Nieves = deslumbrante.',tg:'car',ic:'🚗'},
-   {t:'09:00',n:'🚗 Partir para Ronda',tg:'car',ic:'🚗',m:'https://maps.google.com/?q=Ronda+Malaga'},
-   {t:'09:45',n:'Puente Nuevo de Ronda ⭐',desc:'A ponte mais icônica da Espanha — sobre o desfiladeiro El Tajo de 120m. Uma das vistas mais dramáticas da Europa inteira.',tg:'tip',ic:'🌉',m:'https://maps.google.com/?q=Puente+Nuevo+Ronda'},
-   {t:'10:30',n:'Centro histórico medieval',desc:'Ruas brancas, Plaza de Toros (a mais antiga da Espanha!), bairro árabe. Explorar sem pressa.',tg:'tip',ic:'🌆',m:'https://maps.google.com/?q=Ronda+centro'},
-   {t:'11:45',n:'Jardines de Cuenca + Miradores',desc:'Jardins suspensos sobre o precipício — a melhor foto de toda a Espanha. Vista dos dois lados do desfiladeiro.',tg:'tip',ic:'🌅',m:'https://maps.google.com/?q=Jardines+de+Cuenca+Ronda'},
-   {t:'13:15',n:'Almoço em Ronda — Rabo de toro',desc:'Rabada (rabo de boi) é a especialidade local! Mesón El Patio ou Almocábar.',tg:'food',ic:'🍽️',m:'https://maps.google.com/?q=Ronda+restaurant'},
-   {t:'15:15',n:'🚗 Partir de volta para Málaga',tg:'car',ic:'🚗'},
-   {t:'20:00',n:'Último jantar em Málaga 🐟',desc:'Espetos de sardinas na praia — ou fritura de pescado (pedir sem mariscos). Despedida do Mediterrâneo!',tg:'food',ic:'🐟',m:'https://maps.google.com/?q=Chiringuito+Malaga'},
+  {d:'Qua 29 abr',tp:'free',ti:'🚗 RONDA DE CARRO — só 45 minutos!',sl:[
+   {tg:'car',t:'',n:'🚗 Dia com carro — Ronda!',ic:'🚗',desc:'De carro = ~45 min vs 1h30 de ônibus. Muito mais liberdade! Paisagem da Sierra de las Nieves = deslumbrante.',meta:{price:'45min drive A-397 · parking ~€1-2/h'}},
+   {tg:'car',t:'09:00',n:'🚗 Partir para Ronda',ic:'🚗',m:'https://maps.google.com/?q=Ronda+Malaga',meta:{price:'A-397 · ~60km · 45min'}},
+   {tg:'tip',t:'09:45',n:'Puente Nuevo de Ronda ⭐',ic:'🌉',desc:'A ponte mais icônica da Espanha — sobre o desfiladeiro El Tajo de 120m. Uma das vistas mais dramáticas da Europa.',meta:{price:'gratuito (exterior)',walk:'do parking central'},m:'https://maps.google.com/?q=Puente+Nuevo+Ronda',img:'https://source.unsplash.com/featured/400x130/?ronda+bridge+spain+gorge'},
+   {tg:'tip',t:'10:30',n:'Centro histórico medieval',ic:'🌆',desc:'Ruas brancas, Plaza de Toros (mais antiga da Espanha!), bairro árabe.',meta:{price:'Plaza de Toros €8'},m:'https://maps.google.com/?q=Ronda+centro'},
+   {tg:'tip',t:'11:45',n:'Jardines de Cuenca + Miradores',ic:'🌅',desc:'Jardins suspensos sobre o precipício — a melhor foto de toda a Espanha!',meta:{price:'gratuito'},m:'https://maps.google.com/?q=Jardines+de+Cuenca+Ronda'},
+   {tg:'food',t:'13:15',n:'Almoço — Rabo de toro',ic:'🍽️',desc:'Rabada é a especialidade local! Mesón El Patio ou Almocábar.',meta:{price:'~€15-20/pessoa'},m:'https://maps.google.com/?q=Ronda+restaurant'},
+   {tg:'car',t:'15:15',n:'🚗 Partir de volta para Málaga',ic:'🚗',meta:{price:'drive 45min de volta'}},
+   {tg:'food',t:'20:00',n:'Último jantar em Málaga 🐟',ic:'🐟',desc:'Espetos de sardinas na praia — ou fritura de pescado (pedir "solo pescado, sin mariscos").',meta:{price:'~€15-25/pessoa',walk:'chiringuito na praia'},m:'https://maps.google.com/?q=Chiringuito+Malaga'},
   ]},
   {d:'Qui 30 abr',tp:'travel',ti:'🚌 Viagem para Madrid + Prado + San Ginés',sl:[
-   {t:'09:00',n:'Último café com vista do Mediterrâneo',tg:'food',ic:'☕'},
-   {t:'10:00',n:'🚗 Devolver carro no aeroporto',tg:'car',ic:'🚗'},
-   {t:'11:00',n:'Check-out hotel',tg:'',ic:'🏨'},
-   {t:'12:00',n:'🚌 Ônibus Málaga → Madrid',desc:'~2h45 · Janela esquerda = Sierra Nevada coberta de neve!',tg:'',ic:'🚌'},
-   {t:'14:45',n:'Chegada em Madrid 🇪🇸',tg:'',ic:'🏙️'},
-   {t:'17:00',n:'Check-in Airbnb com Cathe! 🎉',tg:'',ic:'🏨'},
-   {t:'18:00',n:'Museo del Prado — GRATUITO 18–20h',desc:'Entrada FREE das 18 às 20h! Velázquez (Las Meninas!), Goya, El Greco. Não perder!',tg:'paid',ic:'🏛️',m:'https://maps.google.com/?q=Museo+del+Prado+Madrid',w:'https://www.museodelprado.es'},
-   {t:'20:30',n:'Chocolatería San Ginés 🍩',desc:'Pasaje de Sanginés 5 · Desde 1894 · Aberto 24h! Churros crocantes + chocolate quente espesso. Tradição de Madrid.',tg:'food',ic:'🍩',m:'https://maps.google.com/?q=Chocolatería+San+Ginés+Madrid'},
+   {tg:'food',t:'09:00',n:'Último café com vista do Mediterrâneo',ic:'☕'},
+   {tg:'car',t:'10:00',n:'🚗 Devolver carro no aeroporto',ic:'🚗',meta:{price:'aeroporto AGP'}},
+   {tg:'',t:'11:00',n:'Check-out hotel',ic:'🏨'},
+   {tg:'',t:'12:00',n:'🚌 Ônibus Málaga → Madrid',ic:'🚌',desc:'~2h45 · Janela esquerda = Sierra Nevada coberta de neve!',meta:{price:'~€15-25 (ALSA)'},m:'https://maps.google.com/?q=Malaga+Bus+Station'},
+   {tg:'',t:'14:45',n:'Chegada em Madrid 🇪🇸',ic:'🏙️'},
+   {tg:'',t:'17:00',n:'Check-in Airbnb com Cathe! 🎉',ic:'🏨',meta:{uber:'~€12 do terminal'}},
+   {tg:'paid',t:'18:00',n:'Museo del Prado — GRATUITO 18–20h',ic:'🏛️',desc:'Entrada FREE das 18 às 20h! Velázquez (Las Meninas!), Goya, El Greco. Não perder!',meta:{price:'GRATUITO 18–20h!',metro:'L2 Retiro ou L1 Atocha'},m:'https://maps.google.com/?q=Museo+del+Prado+Madrid',w:'https://www.museodelprado.es',img:'https://source.unsplash.com/featured/400x130/?prado+museum+art+madrid'},
+   {tg:'food',t:'20:30',n:'Chocolatería San Ginés 🍩',ic:'🍩',desc:'Pasaje de Sanginés 5 · Desde 1894 · Aberto 24h! Churros crocantes + chocolate quente espesso.',meta:{price:'~€4-6/pessoa',metro:'L1/L2/L3 Sol',walk:'5min da Puerta del Sol'},m:'https://maps.google.com/?q=Chocolatería+San+Ginés+Madrid'},
   ]},
  ]},
 
 {id:'mad',flag:'🇪🇸',name:'Madrid',short:'MAD',dates:'30 abr–7 mai',
- hero:'linear-gradient(135deg,#C0392B,#E74C3C)',he:'🎭 👑 🥩',
- work:'Juan: 09:00–17:00 (folgas: 1 mai, 5 mai). Cathe aqui: 30 abr → 4 mai.',
+ c1:'#DC2626',c2:'#F87171',cl:'rgba(220,38,38,.12)',
+ photo:'https://source.unsplash.com/featured/800x450/?madrid,spain,gran+via',
+ work:'Juan: 09:00–17:00 (folgas: 1 mai, 5 mai). Cathe: 30 abr → 4 mai.',
  accom:{icon:'🏠',name:'Airbnb Madrid — Carabanchel',addr:'Carabanchel/Arganzuela, Madrid, Espanha',in:'30 abr · 17:00',out:'4 mai · 11:00',
+   note:'2 Airbnbs: com Cathe 30/abr→4/mai | Airbnb casal 4/mai→7/mai (booking.com/Share-mu044pB)',
    link:'https://www.airbnb.com.br/trips/v1/reservation-details/ro/RESERVATION2_CHECKIN/HM2PPKQ538',
-   map:'https://maps.google.com/?q=40.40217111126226,-3.6985191330313683',
-   note:'2 Airbnbs: com Cathe 30/abr→4/mai · Casal 4/mai→7/mai. Link 2: booking.com/Share-mu044pB'},
+   map:'https://maps.google.com/?q=40.40217111126226,-3.6985191330313683'},
  food:[
-  {e:'🫘',n:'Cocido madrileño',d:'Cozido de grão-de-bico com carne, chouriço e verduras. O prato-símbolo de Madrid!',ok:1},
-  {e:'🥚',n:'Huevos rotos',d:'Ovos estourados sobre batatas fritas com jamón. Clássico!',ok:1},
-  {e:'🍳',n:'Tortilla española',d:'Omelete de batata e cebola — simples e perfeita',ok:1},
-  {e:'🥩',n:'Chuletón de Ávila',d:'Chuletão de boi com osso — enorme, suculento, memorável',ok:1},
-  {e:'🔴',n:'Patatas bravas',d:'Batatas fritas com molho picante. A melhor tapa de Madrid!',ok:1},
-  {e:'🐖',n:'Jamón ibérico',d:'O melhor presunto do mundo — comer a toda hora',ok:1},
-  {e:'🍩',n:'Churros San Ginés',d:'Aberto 24h desde 1894. O ritual de Madrid.',ok:1},
+  {e:'🫘',n:'Cocido madrileño',d:'Cozido de grão-de-bico com carne, chouriço. O prato-símbolo de Madrid!',img:'https://source.unsplash.com/featured/132x82/?chickpea+stew+spanish',ok:1},
+  {e:'🥚',n:'Huevos rotos',d:'Ovos estourados sobre batatas fritas com jamón. Clássico imperdível!',img:'https://source.unsplash.com/featured/132x82/?spanish+eggs+potatoes+ham',ok:1},
+  {e:'🍳',n:'Tortilla española',d:'Omelete de batata e cebola — simples e perfeita',img:'https://source.unsplash.com/featured/132x82/?spanish+omelette+potato',ok:1},
+  {e:'🥩',n:'Chuletón de Ávila',d:'Chuletão de boi com osso — enorme, suculento, memorável',img:'https://source.unsplash.com/featured/132x82/?beef+ribeye+steak+bone',ok:1},
+  {e:'🔴',n:'Patatas bravas',d:'Batatas fritas com molho picante. A melhor tapa de Madrid!',img:'https://source.unsplash.com/featured/132x82/?patatas+bravas+sauce+tapas',ok:1},
+  {e:'🐖',n:'Jamón ibérico',d:'O melhor presunto do mundo — comer a toda hora',img:'https://source.unsplash.com/featured/132x82/?jamon+iberico+spain+cured',ok:1},
+  {e:'🍩',n:'Churros San Ginés',d:'Aberto 24h desde 1894. O ritual de Madrid.',img:'https://source.unsplash.com/featured/132x82/?churros+hot+chocolate+spain',ok:1},
  ],
  days:[
-  {d:'Sex 1 mai',tp:'holiday',ti:'Dia do Trabalhador 🎉 — Palácio Real + Cathe',sl:[
-   {t:'09:00',n:'San Ginés — churros de manhã! ☀️',desc:'Começar o feriado com churros + chocolate. Aberto 24h, sem fila de manhã!',tg:'food',ic:'🍩',m:'https://maps.google.com/?q=Chocolatería+San+Ginés+Madrid'},
-   {t:'10:30',n:'Mercado de San Miguel',desc:'Mercado gourmet neogótico do séc XIX. Tapas, jamón, tortilla, vinho. Provar de tudo!',tg:'food',ic:'🎪',m:'https://maps.google.com/?q=Mercado+San+Miguel+Madrid'},
-   {t:'12:00',n:'Plaza Mayor + Puerta del Sol',desc:'Plaza Mayor: 237 janelas idênticas. Puerta del Sol: Km 0 de toda a Espanha. A praça mais histórica de Madrid.',tg:'tip',ic:'🏛️',m:'https://maps.google.com/?q=Plaza+Mayor+Madrid'},
-   {t:'13:00',n:'Palácio Real com Cathe + Juan ❤️',desc:'O maior palácio da Europa Ocidental em área — 135.000m²! Interiores deslumbrantes. Verificar horário em feriado (normalmente fechado às 14h). Tour ~1h30.',tg:'tip',ic:'👑',m:'https://maps.google.com/?q=Palácio+Real+Madrid'},
-   {t:'15:00',n:'Almoço no La Latina',desc:'Rua Cava Baja — o bairro mais animado de Madrid. Tascas históricas, tapas, vinho ao sol.',tg:'food',ic:'🍽️',m:'https://maps.google.com/?q=Cava+Baja+Madrid'},
-   {t:'17:30',n:'Parque del Buen Retiro',desc:'Passeio de barco no lago, Palácio de Cristal, arte gratuita. O Central Park de Madrid.',tg:'tip',ic:'🌿',m:'https://maps.google.com/?q=Parque+del+Retiro+Madrid'},
-   {t:'20:00',n:'Templo de Debod — pôr do sol',desc:'Chegar 30 min antes para lugar. Templo egípcio do séc II a.C. com vista das montanhas. O melhor pôr do sol de Madrid!',tg:'tip',ic:'🌅',m:'https://maps.google.com/?q=Templo+de+Debod+Madrid'},
-   {t:'22:00',n:'Five Guys 🍔 — jantar em grupo',desc:'Hambúrgueres artesanais e batatas frescas. Casual, gostoso, ótimo em grupo com Cathe!',tg:'food',ic:'🍔',m:'https://maps.google.com/?q=Five+Guys+Madrid'},
+  {d:'Sex 1 mai',tp:'holiday',ti:'Dia do Trabalhador 🎉 — Palácio Real + Five Guys',sl:[
+   {tg:'food',t:'09:00',n:'San Ginés de manhã! ☀️',ic:'🍩',desc:'Começar o feriado com churros + chocolate espesso. Sem fila de manhã!',meta:{price:'~€4-6/pessoa',metro:'L1/L2/L3 Sol'},m:'https://maps.google.com/?q=Chocolatería+San+Ginés+Madrid'},
+   {tg:'food',t:'10:30',n:'Mercado de San Miguel',ic:'🎪',desc:'Mercado gourmet neogótico do séc XIX. Tapas, jamón, tortilla, vinho. Provar de tudo!',meta:{price:'~€15-25 em tapas',walk:'2min da Plaza Mayor'},m:'https://maps.google.com/?q=Mercado+San+Miguel+Madrid'},
+   {tg:'tip',t:'12:00',n:'Plaza Mayor + Puerta del Sol',ic:'🏛️',desc:'Plaza Mayor: 237 janelas idênticas. Puerta del Sol: Km 0 de toda a Espanha.',meta:{price:'gratuito',metro:'L1/L2/L3 Sol'},m:'https://maps.google.com/?q=Plaza+Mayor+Madrid'},
+   {tg:'tip',t:'13:00',n:'Palácio Real com Cathe + Juan ❤️',ic:'👑',desc:'O maior palácio da Europa Ocidental em área (135.000m²)! Interiores deslumbrantes. Verificar horário em feriado — tour ~1h30.',meta:{price:'€14 (gratuito certos feriados!)',metro:'L2/L5 Ópera',walk:'15min da Sol'},m:'https://maps.google.com/?q=Palácio+Real+Madrid',img:'https://source.unsplash.com/featured/400x130/?royal+palace+madrid+spain'},
+   {tg:'food',t:'15:00',n:'Almoço no La Latina',ic:'🍽️',desc:'Cava Baja — tascas históricas, tapas, vinho ao sol. O bairro mais animado de Madrid.',meta:{price:'~€15-20/pessoa',metro:'L5 La Latina'},m:'https://maps.google.com/?q=Cava+Baja+Madrid'},
+   {tg:'tip',t:'17:30',n:'Parque del Retiro',ic:'🌿',desc:'Passeio de barco no lago (€7/30min), Palácio de Cristal, arte gratuita.',meta:{price:'entrada gratuita · barco €7',metro:'L1/L9 Retiro'},m:'https://maps.google.com/?q=Parque+del+Retiro+Madrid'},
+   {tg:'tip',t:'20:00',n:'Templo de Debod — pôr do sol',ic:'🌅',desc:'Chegar 30 min antes para lugar. Templo egípcio do séc II a.C. com vista das montanhas. O melhor pôr do sol de Madrid!',meta:{price:'gratuito',metro:'L3/L10 Plaza de España'},m:'https://maps.google.com/?q=Templo+de+Debod+Madrid'},
+   {tg:'food',t:'22:00',n:'Five Guys 🍔 — jantar em grupo',ic:'🍔',desc:'Hambúrgueres artesanais e batatas frescas. Casual, gostoso, ótimo com Cathe!',meta:{price:'~€12-15/pessoa',metro:'L3/L5 Gran Vía'},m:'https://maps.google.com/?q=Five+Guys+Madrid'},
   ]},
-  {d:'Sáb 2 mai',tp:'free',ti:'Reina Sofía + Matik + Malasaña — Cathe',sl:[
-   {t:'10:00',n:'Museo Reina Sofía',desc:'€12 · Guernica de Picasso (6m de comprimento!), Dalí, Miró. O melhor museu de arte do séc XX da Espanha. Emocionante!',tg:'book',ic:'🏛️',m:'https://maps.google.com/?q=Museo+Reina+Sofia+Madrid',w:'https://www.museoreinasofia.es'},
-   {t:'13:00',n:'Almoço no Lavapiés',desc:'Bairro multicultural — culinária global a bom preço.',tg:'food',ic:'🍽️'},
-   {t:'15:00',n:'Matik Studios Self Photo Studio 📸',desc:'C. de Valverde 21 · Estúdio estilo coreano — fundos cenográficos, props. Foto de grupo com Cathe! @matikstudios',tg:'tip',ic:'📸',m:'https://maps.google.com/?q=Matik+Studios+Madrid',i:'matikstudios'},
-   {t:'17:00',n:'Gran Vía + Malasaña',desc:'Gran Vía: arquitetura art déco. Malasaña: lojas indie, vinil, o bairro mais boêmio de Madrid.',tg:'tip',ic:'🛍️',m:'https://maps.google.com/?q=Gran+Via+Madrid'},
-   {t:'19:00',n:'Humana Vintage Store',desc:'O melhor brechó de Madrid — achar peça única.',tg:'tip',ic:'👗',m:'https://maps.google.com/?q=Humana+Vintage+Madrid'},
-   {t:'21:00',n:'Barrio de Chueca',desc:'O bairro LGBTQ+ mais vibrante da Espanha — bares, aperitivos, amor no ar.',tg:'tip',ic:'🏳️‍🌈',m:'https://maps.google.com/?q=Chueca+Madrid'},
+  {d:'Sáb 2 mai',tp:'free',ti:'Reina Sofía + Matik Studios + Malasaña',sl:[
+   {tg:'book',t:'10:00',n:'Museo Reina Sofía',ic:'🏛️',desc:'€12 · Guernica de Picasso (6m!), Dalí, Miró. O melhor museu de arte do séc XX da Espanha.',meta:{price:'€12 (grátis lun 19-21h e dom)',metro:'L1 Atocha'},m:'https://maps.google.com/?q=Museo+Reina+Sofia+Madrid',w:'https://www.museoreinasofia.es',img:'https://source.unsplash.com/featured/400x130/?guernica+painting+art+museum'},
+   {tg:'food',t:'13:00',n:'Almoço no Lavapiés',ic:'🍽️',desc:'Bairro multicultural — culinária global a bom preço.',meta:{price:'~€10-15/pessoa',metro:'L3 Lavapiés'}},
+   {tg:'tip',t:'15:00',n:'Matik Studios Self Photo Studio 📸',ic:'📸',desc:'C. de Valverde 21 · Estúdio estilo coreano — fundos cenográficos, props. Foto de grupo com Cathe!',meta:{price:'~€15-20/grupo',metro:'L1/L5 Gran Vía'},m:'https://maps.google.com/?q=Matik+Studios+Madrid',i:'matikstudios'},
+   {tg:'tip',t:'17:00',n:'Gran Vía + Malasaña',ic:'🛍️',desc:'Gran Vía: art déco deslumbrante. Malasaña: lojas indie, vinil, o bairro mais boêmio de Madrid.',meta:{metro:'L3/L5 Gran Vía'},m:'https://maps.google.com/?q=Gran+Via+Madrid'},
+   {tg:'tip',t:'19:00',n:'Humana Vintage Store',ic:'👗',desc:'O melhor brechó de Madrid — achar a peça única.',meta:{metro:'L1/L5 Gran Vía'},m:'https://maps.google.com/?q=Humana+Vintage+Madrid'},
+   {tg:'tip',t:'21:00',n:'Barrio de Chueca',ic:'🏳️‍🌈',desc:'O bairro LGBTQ+ mais vibrante da Espanha — bares, aperitivos, amor no ar.',meta:{metro:'L5/L10 Chueca'},m:'https://maps.google.com/?q=Chueca+Madrid'},
   ]},
-  {d:'Dom 3 mai',tp:'free',ti:'Rastro + La Latina + Houdinni — Cathe',sl:[
-   {t:'09:00',n:'Mercado del Rastro',desc:'A maior feira de pulgas da Espanha — sair CEDO para os melhores achados. Só aos domingos. Encerra ~15h.',tg:'tip',ic:'🎪',m:'https://maps.google.com/?q=Mercado+del+Rastro+Madrid'},
-   {t:'12:00',n:'Tapas + vinho no La Latina',desc:'Cava Baja — o coração de Madrid no domingo. Patatas bravas, jamón, vinho ao sol.',tg:'food',ic:'🍽️'},
-   {t:'15:30',n:'Madrid History Museum',desc:'Gratuito — 300 anos de Madrid em pinturas e mapas históricos.',tg:'tip',ic:'🏛️',m:'https://maps.google.com/?q=Museo+de+Historia+de+Madrid'},
-   {t:'19:00',n:'Mercado de San Fernando',desc:'Food hall em Lavapiés — culinária do mundo todo, ambiente jovem.',tg:'food',ic:'🎪',m:'https://maps.google.com/?q=Mercado+de+San+Fernando+Madrid'},
-   {t:'22:00',n:'Houdinni 🍸',desc:'C. de Serrano 41 · Bar sofisticado com coquetéis autorais. Noite especial com Cathe! @houdinniclub',tg:'tip',ic:'🍸',m:'https://maps.google.com/?q=Houdinni+Madrid',i:'houdinniclub'},
+  {d:'Dom 3 mai',tp:'free',ti:'Rastro + La Latina + Houdinni',sl:[
+   {tg:'tip',t:'09:00',n:'Mercado del Rastro',ic:'🎪',desc:'A maior feira de pulgas da Espanha — sair CEDO para os melhores achados. Só aos domingos, encerra ~15h.',meta:{price:'gratuito',metro:'L5 La Latina'},m:'https://maps.google.com/?q=Mercado+del+Rastro+Madrid'},
+   {tg:'food',t:'12:00',n:'Tapas + vinho no La Latina',ic:'🍽️',desc:'Cava Baja — patatas bravas, jamón, vinho ao sol. O Madrid mais autêntico.',meta:{price:'~€15-25/pessoa'},m:'https://maps.google.com/?q=La+Latina+Madrid'},
+   {tg:'tip',t:'15:30',n:'Madrid History Museum',ic:'🏛️',desc:'Gratuito — 300 anos de Madrid em pinturas e mapas históricos.',meta:{price:'gratuito',metro:'L1 Tribunal'},m:'https://maps.google.com/?q=Museo+de+Historia+de+Madrid'},
+   {tg:'food',t:'19:00',n:'Mercado de San Fernando',ic:'🎪',desc:'Food hall em Lavapiés — culinária do mundo todo, ambiente jovem.',meta:{metro:'L3 Lavapiés'},m:'https://maps.google.com/?q=Mercado+de+San+Fernando+Madrid'},
+   {tg:'tip',t:'22:00',n:'Houdinni 🍸',ic:'🍸',desc:'C. de Serrano 41 · Bar sofisticado com coquetéis autorais. Noite especial com Cathe!',meta:{price:'~€12-16/drink',metro:'L4 Serrano'},m:'https://maps.google.com/?q=Houdinni+Madrid',i:'houdinniclub'},
   ]},
   {d:'Seg 4 mai',tp:'work',ti:'Cathe vai embora — ninho do casal ❤️',sl:[
-   {t:'09:00',n:'Juan trabalha',tg:'work'},
-   {t:'10:30',n:'Café de despedida com Cathe ❤️',tg:'food',ic:'☕'},
-   {t:'11:00',n:'Cathe faz check-out — até logo! 👋',tg:'',ic:'👋'},
-   {t:'13:00',n:'Primeiro almoço só os dois ❤️',tg:'food',ic:'🍽️'},
-   {t:'14:00',n:'Check-in Airbnb casal',tg:'',ic:'🏨',w:'https://www.booking.com/Share-mu044pB'},
-   {t:'17:00',n:'Juan termina',tg:'work'},
-   {t:'17:30',n:'Barrio de las Letras',desc:'Frases de poetas no chão da rua, livrarias, cafés. O Madrid mais literário.',tg:'tip',ic:'📖',m:'https://maps.google.com/?q=Barrio+de+las+Letras+Madrid'},
-   {t:'21:00',n:'Javier Martín Burgers ❤️',desc:'Premiado melhor hambúrguer de Madrid. Atmosfera especial para o 1º jantar a dois. @javiermartin',tg:'food',ic:'🍔',m:'https://maps.google.com/?q=Javier+Martin+Burgers+Madrid'},
+   {tg:'work',t:'09:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'food',t:'10:30',n:'Café de despedida com Cathe ❤️',ic:'☕'},
+   {tg:'',t:'11:00',n:'Cathe faz check-out 👋',ic:'👋',desc:'Até a próxima aventura!'},
+   {tg:'food',t:'13:00',n:'Primeiro almoço só os dois ❤️',ic:'🍽️'},
+   {tg:'',t:'14:00',n:'Check-in Airbnb casal',ic:'🏨',w:'https://www.booking.com/Share-mu044pB',meta:{uber:'~€10 do Airbnb anterior'}},
+   {tg:'work',t:'17:00',n:'Juan termina',ic:'💻'},
+   {tg:'tip',t:'17:30',n:'Barrio de las Letras',ic:'📖',desc:'Frases de poetas no chão da rua, livrarias, cafés. O Madrid mais literário.',meta:{metro:'L1 Antón Martín'},m:'https://maps.google.com/?q=Barrio+de+las+Letras+Madrid'},
+   {tg:'food',t:'21:00',n:'Javier Martín Burgers ❤️',ic:'🍔',desc:'Premiado melhor hambúrguer de Madrid. Atmosfera especial para o 1º jantar a dois!',meta:{price:'~€15-20/pessoa',metro:'L1/L2/L3 Sol'},m:'https://maps.google.com/?q=Javier+Martin+Burgers+Madrid',i:'javiermartin'},
   ]},
   {d:'Ter 5 mai',tp:'holiday',ti:'Libertação NL 🇳🇱 — SEGÓVIA dia inteiro!',sl:[
-   {t:'08:30',n:'Trem para Segóvia (Chamartín)',desc:'~1h10 AVE · Comprar no renfe.com antecipado. Partir de Chamartín!',tg:'book',ic:'🚄',m:'https://maps.google.com/?q=Madrid+Chamartin',w:'https://www.renfe.com'},
-   {t:'09:40',n:'Chegar na zona do Aqueduto',desc:'Parar na Plaza del Azoguejo e absorver o impacto.',tg:'tip',ic:'🏛️',m:'https://maps.google.com/?q=Acueducto+Romano+Segovia'},
-   {t:'10:00',n:'Aqueduto Romano + caminhada pelo centro',desc:'Séc I D.C. sem cimento, sem argamassa — 728m, 166 arcos. GRATUITO. Absolutamente impressionante!',tg:'tip',ic:'🏛️'},
-   {t:'11:45',n:'Alcázar de Segóvia ⭐',desc:'O castelo que inspirou a Disney Cinderela. Interiores ricamente decorados. RESERVAR ONLINE!',tg:'book',ic:'🏰',m:'https://maps.google.com/?q=Alcazar+de+Segovia',w:'https://www.alcazardesegovia.com'},
-   {t:'13:15',n:'Almoço — Cochinillo asado',desc:'Leitão assado = especialidade de Segóvia. Mesón de Cándido: o clássico absoluto.',tg:'food',ic:'🍽️',m:'https://maps.google.com/?q=Meson+de+Candido+Segovia'},
-   {t:'15:15',n:'Partir para Estação de Guiomar',desc:'AVE Segovia-Guiomar fica 5km do centro. Táxi ou ônibus local.',tg:'',ic:'🚄',m:'https://maps.google.com/?q=Estación+Segovia+Guiomar'},
-   {t:'16:30',n:'Chegada em Madrid',tg:'',ic:'🏙️'},
-   {t:'18:00',n:'Templo de Debod — pôr do sol ❤️',desc:'Levar cervejas — a tarde mais gostosa de Madrid. A vista que fica pra vida.',tg:'tip',ic:'🌅',m:'https://maps.google.com/?q=Templo+de+Debod+Madrid'},
+   {tg:'book',t:'08:30',n:'Trem para Segóvia (Chamartín)',ic:'🚄',desc:'~1h10 AVE · Comprar no renfe.com antecipado! Partir de Chamartín.',meta:{price:'~€13-25 (AVE)',metro:'L1/L4/L10 Chamartín'},m:'https://maps.google.com/?q=Madrid+Chamartin',w:'https://www.renfe.com'},
+   {tg:'tip',t:'09:40',n:'Aqueduto Romano ⭐',ic:'🏛️',desc:'Plaza del Azoguejo. Séc I D.C. sem cimento, sem argamassa — 728m, 166 arcos. GRATUITO. Absolutamente impressionante!',meta:{price:'gratuito',uber:'~€6 da estação Guiomar'},m:'https://maps.google.com/?q=Acueducto+Romano+Segovia',img:'https://source.unsplash.com/featured/400x130/?segovia+aqueduct+roman+spain'},
+   {tg:'book',t:'11:45',n:'Alcázar de Segóvia ⭐',ic:'🏰',desc:'O castelo que inspirou a Disney Cinderela. Interiores ricamente decorados, torres, vista da sierra.',meta:{price:'€6.50 + €3 torre',walk:'15min do Aqueduto'},m:'https://maps.google.com/?q=Alcazar+de+Segovia',w:'https://www.alcazardesegovia.com',img:'https://source.unsplash.com/featured/400x130/?alcazar+segovia+castle+fairy+tale'},
+   {tg:'food',t:'13:15',n:'Almoço — Cochinillo asado',ic:'🍽️',desc:'Leitão assado = especialidade absoluta de Segóvia. Mesón de Cándido: o clássico.',meta:{price:'~€25-35/pessoa'},m:'https://maps.google.com/?q=Meson+de+Candido+Segovia'},
+   {tg:'',t:'15:15',n:'Partir para Estação de Guiomar',ic:'🚄',desc:'AVE Segovia-Guiomar fica 5km do centro. Táxi ou ônibus local.',meta:{price:'táxi ~€8 ou ônibus €1.30'},m:'https://maps.google.com/?q=Estación+Segovia+Guiomar'},
+   {tg:'',t:'16:30',n:'Chegada em Madrid',ic:'🏙️'},
+   {tg:'tip',t:'18:00',n:'Templo de Debod — pôr do sol ❤️',ic:'🌅',desc:'Levar cervejas — a tarde mais gostosa de Madrid. A vista que fica pra vida.',meta:{price:'gratuito',metro:'L3/L10 Plaza de España'},m:'https://maps.google.com/?q=Templo+de+Debod+Madrid'},
   ]},
   {d:'Qua 6 mai',tp:'work',ti:'Workday + Palácio Real solo + último Debod',sl:[
-   {t:'09:00',n:'Juan trabalha',tg:'work'},
-   {t:'10:00',n:'Higor: Palácio Real',desc:'Sem fila de manhã — 3.000 salas decoradas com arte real. Visitar sem pressa os interiores.',tg:'tip',ic:'👑',m:'https://maps.google.com/?q=Palácio+Real+Madrid'},
-   {t:'13:00',n:'Almoço juntos',tg:'food',ic:'🍽️'},
-   {t:'17:00',n:'Juan termina',tg:'work'},
-   {t:'17:30',n:'Último pôr do sol no Templo de Debod',desc:'A despedida de Madrid mais bonita possível.',tg:'tip',ic:'🌅',m:'https://maps.google.com/?q=Templo+de+Debod+Madrid'},
-   {t:'20:30',n:'Mercado de San Antón + Chueca',desc:'Despedida de Madrid com tapas e vinho.',tg:'food',ic:'🍽️',m:'https://maps.google.com/?q=Mercado+San+Anton+Madrid'},
+   {tg:'work',t:'09:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'tip',t:'10:00',n:'Higor: Palácio Real',ic:'👑',desc:'Sem fila de manhã — 3.000 salas decoradas com arte real. Visitar sem pressa.',meta:{price:'€14',metro:'L2/L5 Ópera'},m:'https://maps.google.com/?q=Palácio+Real+Madrid'},
+   {tg:'food',t:'13:00',n:'Almoço juntos',ic:'🍽️'},
+   {tg:'work',t:'17:00',n:'Juan termina',ic:'💻'},
+   {tg:'tip',t:'17:30',n:'Último pôr do sol no Debod',ic:'🌅',desc:'Despedida de Madrid. A vista que fica pra vida.',meta:{price:'gratuito',metro:'L3/L10 Plaza España'},m:'https://maps.google.com/?q=Templo+de+Debod+Madrid'},
+   {tg:'food',t:'20:30',n:'San Antón + Chueca',ic:'🍽️',meta:{metro:'L5/L10 Chueca'},m:'https://maps.google.com/?q=Mercado+San+Anton+Madrid'},
   ]},
   {d:'Qui 7 mai',tp:'travel',ti:'AVE Madrid → Barcelona 🚄',sl:[
-   {t:'09:00',n:'Café + check-out',tg:'food',ic:'☕'},
-   {t:'11:20',n:'AVE Madrid → Barcelona Sants',desc:'~2h20 · Sentar do lado direito para ver o Mediterrâneo chegando!',tg:'',ic:'🚄',m:'https://maps.google.com/?q=Madrid+Atocha'},
-   {t:'13:40',n:'Chegada em Barcelona',tg:'',ic:'🏙️'},
+   {tg:'food',t:'09:00',n:'Café final + check-out',ic:'☕'},
+   {tg:'',t:'11:20',n:'AVE Madrid → Barcelona Sants',ic:'🚄',desc:'~2h20 · Sentar do lado direito para ver o Mediterrâneo chegando!',meta:{price:'~€30-60 (AVE Atocha)',metro:'L1/L3 Atocha'},m:'https://maps.google.com/?q=Madrid+Atocha'},
+   {tg:'',t:'13:40',n:'Chegada em Barcelona! 🎉',ic:'🏙️'},
   ]},
  ]},
 
 {id:'bcn',flag:'🇪🇸',name:'Barcelona',short:'BCN',dates:'7–10 mai',
- hero:'linear-gradient(135deg,#8B5CF6,#EC4899)',he:'🌀 🕍 🌊',
- work:'Juan: 09:00–17:00. Folga: 8 mai (sex). Hotel 5 min de La Pedrera!',
- accom:{icon:'🏨',name:'Rooms Rambla Catalunya',addr:'Eixample, Barcelona — 5 min a pé de La Pedrera e Casa Batlló',in:'7 mai · 16:00',out:'10 mai · 11:00',
+ c1:'#7C3AED',c2:'#A78BFA',cl:'rgba(124,58,237,.12)',
+ photo:'https://source.unsplash.com/featured/800x450/?barcelona,gaudi,sagrada+familia',
+ work:'Juan: 09:00–17:00. Folga: 8 mai (sex). Hotel a 5min de La Pedrera!',
+ accom:{icon:'🏨',name:'Rooms Rambla Catalunya',addr:'Eixample, Barcelona — 5min a pé de La Pedrera e Casa Batlló',in:'7 mai · 16:00',out:'10 mai · 11:00',
+   note:'⚠️ Voo BCN→AMS: 10 mai 14:40 → sair para aeroporto às 12:00. Aerobús Pl. Catalunya, 35 min.',
    link:'https://www.agoda.com/pt-br/rooms-rambla-catalunya/hotel/barcelona-es.html',
-   map:'https://maps.google.com/?q=Rooms+Rambla+Catalunya+Barcelona',
-   note:'⚠️ Voo BCN→AMS: 10 mai 14:40 → SAIR para aeroporto às 12:00! Aerobús Pl. Catalunya, 35 min.'},
+   map:'https://maps.google.com/?q=Rooms+Rambla+Catalunya+Barcelona'},
  food:[
-  {e:'🍞',n:'Pa amb tomàquet',d:'Pão esfregado com tomate e azeite. A base de tudo em Barcelona!',ok:1},
-  {e:'🥩',n:'Butifarra a la brasa',d:'Linguiça catalã grelhada com feijão branco — saborosa e simples',ok:1},
-  {e:'🧆',n:'Croquetes de pernil',d:'Croquetes cremosos de presunto ibérico',ok:1},
-  {e:'🍮',n:'Crema catalana',d:'O original — creme de leite com crosta de açúcar queimado',ok:1},
-  {e:'🫑',n:'Escalivada',d:'Legumes assados (beringela, pimentão) — acompanhamento típico',ok:1},
-  {e:'🍾',n:'Cava',d:'Espumante catalão — o Champagne local, delicioso e barato',ok:1},
-  {e:'🔴',n:'Patatas bravas c/ all-i-oli',d:'Com allioli em vez de maionese — a versão catalã é a melhor!',ok:1},
+  {e:'🍞',n:'Pa amb tomàquet',d:'Pão esfregado com tomate e azeite. A base de tudo em Barcelona!',img:'https://source.unsplash.com/featured/132x82/?bread+tomato+olive+oil',ok:1},
+  {e:'🥩',n:'Butifarra a la brasa',d:'Linguiça catalã grelhada com feijão branco',img:'https://source.unsplash.com/featured/132x82/?catalan+sausage+grilled',ok:1},
+  {e:'🧆',n:'Croquetes de pernil',d:'Croquetes cremosos de presunto ibérico',img:'https://source.unsplash.com/featured/132x82/?ham+croquettes+tapas',ok:1},
+  {e:'🍮',n:'Crema catalana',d:'O original — creme com crosta de açúcar queimado',img:'https://source.unsplash.com/featured/132x82/?creme+brulee+catalan+dessert',ok:1},
+  {e:'🍾',n:'Cava',d:'Espumante catalão — delicioso e barato',img:'https://source.unsplash.com/featured/132x82/?cava+sparkling+wine+glass',ok:1},
+  {e:'🍚',n:'Paella — SEM camarão!',d:'Paella valenciana (frango+coelho) ou arroz negre. Sempre: "sin gambas, sin mariscos"!',img:'https://source.unsplash.com/featured/132x82/?paella+rice+saffron',warn:1},
+  {e:'🔴',n:'Patatas bravas c/ all-i-oli',d:'Com allioli catalão — a versão catalã é a melhor!',img:'https://source.unsplash.com/featured/132x82/?patatas+bravas+aioli+tapas',ok:1},
  ],
  days:[
-  {d:'Qui 7 mai',tp:'travel',ti:'Chegada + Gothic Quarter + Picasso',
-   route:'🚶 Metro L3 Liceu → Cathedral → Pont Bisbe → Pl. Sant Felip Neri (SECRETA!) → Pl. del Rei → Mural do Beijo → Picasso → Santa Maria del Mar → Demartini',sl:[
-   {t:'13:40',n:'Chegada em Barcelona Sants',desc:'Metro L3 (verde) até Liceu — 15 min, €2.40.',tg:'tip',ic:'🚇',m:'https://maps.google.com/?q=Barcelona+Sants'},
-   {t:'14:30',n:'Almoço — Squiddy',desc:'Carrer dels Tallers 76 · Street food gostoso e barato. @squiddy.bcn',tg:'food',ic:'🍽️',m:'https://maps.google.com/?q=Squiddy+Barcelona',i:'squiddy.bcn'},
-   {t:'16:00',n:'Check-in Rooms Rambla Catalunya',tg:'',ic:'🏨'},
-   {t:'17:00',n:'Catedral de Barcelona',desc:'Gótico catalão séc XIV. Claustro com 13 gansos brancos (anos de vida de Santa Eulàlia!). Entrada gratuita na nave.',tg:'tip',ic:'⛪',m:'https://maps.google.com/?q=Barcelona+Cathedral'},
-   {t:'17:45',n:'Pont del Bisbe + Pont Bisbe',desc:'Ponte neogótica de 1928 conectando dois edifícios no Carrer del Bisbe. Super fotogênica!',tg:'tip',ic:'📸',m:'https://maps.google.com/?q=Pont+del+Bisbe+Barcelona'},
-   {t:'18:00',n:'Plaça de Sant Felip Neri ⭐ SECRETA',desc:'Pracinha escondida com marcas de metralhadora da Guerra Civil nas paredes. Quase sem turistas. Uma das maiores surpresas de Barcelona.',tg:'tip',ic:'🕊️',m:'https://maps.google.com/?q=Plaça+de+Sant+Felip+Neri+Barcelona'},
-   {t:'18:20',n:'Plaça del Rei',desc:'Praça medieval onde Fernando e Isabel receberam Colombo em 1493.',tg:'tip',ic:'👑',m:'https://maps.google.com/?q=Plaça+del+Rei+Barcelona'},
-   {t:'18:40',n:'"The World Comes To Life With Each Kiss" 💋',desc:'Mural romântico na Plaça d\'Isidre Nonell. O spot mais especial para um casal no Gothic Quarter ❤️',tg:'tip',ic:'💋',m:'https://maps.google.com/?q=Plaça+Isidre+Nonell+Barcelona'},
-   {t:'19:00',n:'Museu Picasso — já pago! ✓',desc:'Carrer de Montcada 15-23. Ver a série "Las Meninas" revisitada — 58 variações do Velázquez. @museupicasso',tg:'paid',ic:'🏛️',m:'https://maps.google.com/?q=Museu+Picasso+Barcelona',i:'museupicasso'},
-   {t:'21:00',n:'Santa Maria del Mar 🌙',desc:'Gótico mais puro de Barcelona — construída pelos pescadores. À noite é absolutamente majestosa.',tg:'tip',ic:'⛪',m:'https://maps.google.com/?q=Santa+Maria+del+Mar+Barcelona'},
-   {t:'21:30',n:'Demartini Tiramisú 🍮',desc:'Carrer dels Carders 44 (El Born) · Tiramisú artesanal em potes. @demartini_tiramisu',tg:'food',ic:'🍮',m:'https://maps.google.com/?q=Demartini+Tiramisu+Barcelona',i:'demartini_tiramisu'},
+  {d:'Qui 7 mai',tp:'travel',ti:'Chegada + Gothic Quarter + Picasso',route:'🚶 Metro L3 Liceu → Cathedral → Pont Bisbe → Pl. Sant Felip Neri (SECRETA!) → Pl. del Rei → Mural do Beijo → Museu Picasso → Santa Maria del Mar → Demartini',sl:[
+   {tg:'tip',t:'13:40',n:'Chegada em Barcelona Sants',ic:'🚇',desc:'Metro L3 (verde) até Liceu — 15 min.',meta:{metro:'L3 Verde → Liceu',price:'€2.40 bilhete simples'},m:'https://maps.google.com/?q=Barcelona+Sants'},
+   {tg:'food',t:'14:30',n:'Almoço — Squiddy',ic:'🍽️',desc:'Carrer dels Tallers 76 · Street food gostoso e barato.',meta:{price:'~€8-12'},m:'https://maps.google.com/?q=Squiddy+Barcelona',i:'squiddy.bcn'},
+   {tg:'',t:'16:00',n:'Check-in Rooms Rambla Catalunya',ic:'🏨',meta:{uber:'~€8 do centro'}},
+   {tg:'tip',t:'17:00',n:'Catedral de Barcelona',ic:'⛪',desc:'Gótico catalão séc XIV. Claustro com 13 gansos brancos. Gratuito na nave.',meta:{price:'gratuito nave',walk:'Gothic Quarter'},m:'https://maps.google.com/?q=Barcelona+Cathedral'},
+   {tg:'tip',t:'17:45',n:'Pont del Bisbe',ic:'📸',desc:'Ponte neogótica de 1928 no Carrer del Bisbe. Super fotogênica!',meta:{walk:'2min da Catedral'},m:'https://maps.google.com/?q=Pont+del+Bisbe+Barcelona'},
+   {tg:'tip',t:'18:00',n:'Plaça de Sant Felip Neri ⭐ SECRETA',ic:'🕊️',desc:'Pracinha escondida com marcas de metralhadora da Guerra Civil. Quase sem turistas — uma das maiores surpresas de Barcelona.',meta:{walk:'2min do Pont Bisbe'},m:'https://maps.google.com/?q=Plaça+de+Sant+Felip+Neri+Barcelona'},
+   {tg:'tip',t:'18:20',n:'Plaça del Rei',ic:'👑',desc:'Praça medieval onde Fernando e Isabel receberam Colombo em 1493.',meta:{walk:'5min'},m:'https://maps.google.com/?q=Plaça+del+Rei+Barcelona'},
+   {tg:'tip',t:'18:40',n:'"The World Comes To Life With Each Kiss" 💋',ic:'💋',desc:'Mural romântico na Plaça d\'Isidre Nonell. O spot mais especial para um casal no Gothic Quarter ❤️',meta:{walk:'3min'},m:'https://maps.google.com/?q=Plaça+Isidre+Nonell+Barcelona'},
+   {tg:'paid',t:'19:00',n:'Museu Picasso — já pago! ✓',ic:'🏛️',desc:'Carrer de Montcada 15-23. Ver a série "Las Meninas" revisitada — 58 variações do Velázquez.',meta:{price:'já pago ✓',walk:'5min da Pl. del Rei'},m:'https://maps.google.com/?q=Museu+Picasso+Barcelona',i:'museupicasso'},
+   {tg:'tip',t:'21:00',n:'Santa Maria del Mar 🌙',ic:'⛪',desc:'Gótico mais puro de Barcelona — construída pelos pescadores. À noite é absolutamente majestosa.',meta:{price:'gratuito',walk:'5min do Picasso'},m:'https://maps.google.com/?q=Santa+Maria+del+Mar+Barcelona',img:'https://source.unsplash.com/featured/400x130/?gothic+cathedral+night+barcelona'},
+   {tg:'food',t:'21:30',n:'Demartini Tiramisú 🍮',ic:'🍮',desc:'Carrer dels Carders 44 (El Born) · Tiramisú artesanal em potes na calçada.',meta:{price:'~€5 o pote'},m:'https://maps.google.com/?q=Demartini+Tiramisu+Barcelona',i:'demartini_tiramisu'},
   ]},
-  {d:'Sex 8 mai',tp:'free',ti:'Folga! ⭐ La Pedrera → Encants → Güell → Bunkers 🌅',
-   route:'🚶 Hotel (5 min) → La Pedrera → Casa Batlló (800m) → almoço → Encants (metro) → Park Güell (L3 Lesseps) → Bunkers del Carmel (15 min a pé)',sl:[
-   {t:'09:00',n:'La Pedrera — Casa Milà ⭐',desc:'€19 · Pg. de Gràcia 92 — 5 min do hotel! Telhado com chaminés-esculturas guerreiras. Ir cedo! @lapedrera',tg:'book',ic:'🏗️',m:'https://maps.google.com/?q=La+Pedrera+Barcelona',i:'lapedrera',w:'https://www.lapedrera.com'},
-   {t:'10:15',n:'"Quarteirão da Discórdia" a pé',desc:'La Pedrera (92) → Casa Amatller (41) → Casa Batlló (43) — três gênios do Modernisme numa mesma avenida.',tg:'tip',ic:'📸'},
-   {t:'11:00',n:'Casa Batlló ⭐',desc:'€29 · Pg. de Gràcia 43 · Fachada de escamas de dragão, interior em forma de barco. A mais deslumbrante de Gaudí! @casabatllo',tg:'book',ic:'🌀',m:'https://maps.google.com/?q=Casa+Batllo+Barcelona',i:'casabatllo',w:'https://www.casabatllo.es'},
-   {t:'13:00',n:'Almoço: Cafè Pagès',desc:'Torrent de l\'Olla 27, Gràcia · Comida caseira catalã, 100% local. @cafepages.bcn',tg:'food',ic:'☕',m:'https://maps.google.com/?q=Café+Pagès+Barcelona',i:'cafepages.bcn'},
-   {t:'14:30',n:'Mercat dels Encants 🛍️',desc:'Glòries · Mercado de segunda mão coberto com teto espelhado — arquitetura única! Vintage, roupas, vinil, antiguidades. Imperdível!',tg:'tip',ic:'🛍️',m:'https://maps.google.com/?q=Mercat+dels+Encants+Barcelona'},
-   {t:'15:30',n:'Park Güell ⭐',desc:'€10 · Metro L3 Lesseps + subir a pé. Entrar pela porta lateral de cima = menos fila! RESERVAR ONLINE. @parkguell',tg:'book',ic:'🌀',m:'https://maps.google.com/?q=Park+Güell+Barcelona',i:'parkguell',w:'https://parkguell.barcelona'},
-   {t:'17:00',n:'Bunkers del Carmel ⭐ IMPERDÍVEL 🌅',desc:'Gran Vista 96 · 15 min a pé do Güell! Ruínas de bunkers — vista 360° de toda Barcelona ao pôr do sol. O momento mais bonito de toda a viagem. GRATUITO. Levar cerveja/vinho.',tg:'tip',ic:'🌅',m:'https://maps.google.com/?q=Bunkers+del+Carmel+Barcelona'},
-   {t:'20:00',n:'VICIO 🍔',desc:'Smash burgers mais hype de Barcelona. Fila vale a pena! @somosvicio',tg:'food',ic:'🍔',m:'https://maps.google.com/?q=VICIO+Barcelona',i:'somosvicio',w:'https://vicio.menu'},
-   {t:'22:00',n:'Bar Monk (Poblenou)',desc:'Bar local no bairro criativo de Barcelona. @bar_monk_bcn',tg:'tip',ic:'🍸',m:'https://maps.google.com/?q=Bar+Monk+Barcelona',i:'bar_monk_bcn'},
+  {d:'Sex 8 mai',tp:'free',ti:'Folga! ⭐ La Pedrera → Encants → Güell → Bunkers 🌅',route:'🚶 Hotel (5min) → La Pedrera (92) → Casa Batlló (800m) → almoço Gràcia → Encants (metro Glòries) → Park Güell (L3 Lesseps) → Bunkers (15min a pé)',sl:[
+   {tg:'book',t:'09:00',n:'La Pedrera — Casa Milà ⭐',ic:'🏗️',desc:'€19 · Pg. de Gràcia 92 — 5min do hotel! Telhado com chaminés-esculturas guerreiras. Ir cedo!',meta:{price:'€19',metro:'L3/L4/L5 Passeig de Gràcia',walk:'5min do hotel!'},m:'https://maps.google.com/?q=La+Pedrera+Barcelona',i:'lapedrera',w:'https://www.lapedrera.com',img:'https://source.unsplash.com/featured/400x130/?la+pedrera+gaudi+rooftop+barcelona'},
+   {tg:'tip',t:'10:15',n:'"Quarteirão da Discórdia"',ic:'📸',desc:'La Pedrera (92) → Casa Amatller (41) → Casa Batlló (43) — três gênios do Modernisme numa mesma avenida.',meta:{walk:'800m total'}},
+   {tg:'book',t:'11:00',n:'Casa Batlló ⭐',ic:'🌀',desc:'€35 · Pg. de Gràcia 43 · Fachada de escamas de dragão, interior em forma de barco. A mais deslumbrante de Gaudí!',meta:{price:'€35 (vale cada centavo!)',metro:'L3/L4/L5 Pg. Gràcia'},m:'https://maps.google.com/?q=Casa+Batllo+Barcelona',i:'casabatllo',w:'https://www.casabatllo.es',img:'https://source.unsplash.com/featured/400x130/?casa+batllo+gaudi+facade+barcelona'},
+   {tg:'food',t:'13:00',n:'Almoço: Cafè Pagès',ic:'☕',desc:'Torrent de l\'Olla 27, Gràcia · Comida caseira catalã, 100% local.',meta:{price:'~€10-15',metro:'L3 Fontana'},m:'https://maps.google.com/?q=Café+Pagès+Barcelona',i:'cafepages.bcn'},
+   {tg:'tip',t:'14:30',n:'Mercat dels Encants 🛍️',ic:'🛍️',desc:'Glòries · Mercado de segunda mão coberto com teto espelhado — arquitetura única! Vintage, roupas, vinil.',meta:{price:'entrada gratuita',metro:'L1 Glòries'},m:'https://maps.google.com/?q=Mercat+dels+Encants+Barcelona',img:'https://source.unsplash.com/featured/400x130/?flea+market+vintage+antiques'},
+   {tg:'book',t:'15:30',n:'Park Güell ⭐',ic:'🌀',desc:'€10 · Entrar pela porta lateral de cima = muito menos fila! RESERVAR ONLINE.',meta:{price:'€10',metro:'L3 Lesseps + 15min subida',uber:'~€8 do Eixample'},m:'https://maps.google.com/?q=Park+Güell+Barcelona',i:'parkguell',w:'https://parkguell.barcelona',img:'https://source.unsplash.com/featured/400x130/?park+guell+gaudi+mosaic+barcelona'},
+   {tg:'tip',t:'17:00',n:'Bunkers del Carmel ⭐ IMPERDÍVEL 🌅',ic:'🌅',desc:'Gran Vista 96 · 15min a pé do Güell! Ruínas de bunkers da Guerra Civil — vista 360° de toda Barcelona ao pôr do sol. O momento mais bonito de toda a viagem. GRATUITO. Levar cerveja/vinho.',meta:{price:'GRATUITO',walk:'15min a pé do Güell',uber:'~€6 do centro'},m:'https://maps.google.com/?q=Bunkers+del+Carmel+Barcelona',img:'https://source.unsplash.com/featured/400x130/?barcelona+panorama+sunset+view'},
+   {tg:'food',t:'20:00',n:'VICIO 🍔',ic:'🍔',desc:'Smash burgers mais hype de Barcelona. Fila vale a pena!',meta:{price:'~€12-15'},m:'https://maps.google.com/?q=VICIO+Barcelona',i:'somosvicio',w:'https://vicio.menu'},
+   {tg:'tip',t:'22:00',n:'Bar Monk (Poblenou)',ic:'🍸',desc:'Bar local no bairro criativo de Barcelona.',meta:{metro:'L4 Poble Nou'},m:'https://maps.google.com/?q=Bar+Monk+Barcelona',i:'bar_monk_bcn'},
   ]},
-  {d:'Sáb 9 mai',tp:'free',ti:'Sagrada → Sant Pau → Boqueria → Barceloneta → Montjuïc',
-   route:'🚶 Sagrada → Sant Pau (10 min). Sant Pau → Arc de Triomf (20 min) → Boqueria → Barceloneta. Barceloneta → Teleférico → Montjuïc',sl:[
-   {t:'09:00',n:'Sagrada Família ⭐ — já pago!',desc:'€28 pago · Mallorca 401 · ENTRAR NA ABERTURA! Torres da Paixão: elevador para melhor vista. Planejar mínimo 2h. @sagradafamilia_barcelona',tg:'paid',ic:'🕍',m:'https://maps.google.com/?q=Sagrada+Familia+Barcelona',i:'sagradafamilia_barcelona',w:'https://sagradafamilia.org'},
-   {t:'11:00',n:'Recinte Modernista de Sant Pau ✨',desc:'10 min a pé! Sant Antoni Maria Claret 167 · Hospital art nouveau 1902 por Domènech i Montaner. UNESCO. Muito menos turistas que a Sagrada. €16. @recintesantpau',tg:'book',ic:'🏛️',m:'https://maps.google.com/?q=Recinte+Modernista+Sant+Pau',i:'recintesantpau'},
-   {t:'12:30',n:'Arc de Triomf',desc:'20 min via Pg. de Sant Joan. Foto rápida — o arco de tijolo mais bonito da Espanha.',tg:'tip',ic:'📸',m:'https://maps.google.com/?q=Arc+de+Triomf+Barcelona'},
-   {t:'13:00',n:'Mercat de la Boqueria',desc:'La Rambla 91 · Frutas, sucos, jamón, tapas. Mais tranquilo depois das 14h.',tg:'food',ic:'🎪',m:'https://maps.google.com/?q=Mercat+de+la+Boqueria+Barcelona'},
-   {t:'15:00',n:'Barceloneta + Playa de Bogatell',desc:'Barceloneta: clássica e animada. Bogatell (15 min de caminhada): mais calma e local. Último banho de sol!',tg:'tip',ic:'🏖️',m:'https://maps.google.com/?q=Playa+Bogatell+Barcelona'},
-   {t:'17:00',n:'"El muro del beso" + Parc de la Ciutadella ❤️',desc:'Spot romântico para casais + cascata monumental, barcos no lago. O respiro verde de Barcelona.',tg:'tip',ic:'💋',m:'https://maps.google.com/?q=Parc+de+la+Ciutadella+Barcelona'},
-   {t:'18:00',n:'Teleférico do Porto → Montjuïc 🚡',desc:'Transbordador Aeri del Port — a forma mais espetacular de subir! Vista panorâmica do porto. €16.50 ida/volta.',tg:'book',ic:'🚡',m:'https://maps.google.com/?q=Transbordador+Aeri+del+Port+Barcelona',w:'https://www.telefericodebarcelona.com'},
-   {t:'18:45',n:'Castelo de Montjuïc + MNAC',desc:'Vista panorâmica do porto. MNAC: a escadaria iluminada ao entardecer — de graça, de fora.',tg:'tip',ic:'🏰',m:'https://maps.google.com/?q=Montjuïc+Castle'},
-   {t:'20:30',n:'Jantar: Ritmo (pasta) ou Pa amb tomàquet',desc:'Ritmo: pasta boa e barata ~€7. Ou qualquer bar local com pa amb tomàquet + butifarra!',tg:'food',ic:'🍽️',m:'https://maps.google.com/?q=Ritmo+Barcelona'},
-   {t:'22:00',n:'Plaça Reial à noite',desc:'Palmeiras, lanternas desenhadas pelo jovem Gaudí. A praça mais bonita de Barcelona à noite!',tg:'tip',ic:'🌙',m:'https://maps.google.com/?q=Plaça+Reial+Barcelona'},
+  {d:'Sáb 9 mai',tp:'free',ti:'Sagrada → Sant Pau → Boqueria → Barceloneta → Montjuïc',route:'🚶 Sagrada → Sant Pau (10min) → Arc de Triomf (20min) → Boqueria → Barceloneta → Teleférico → Montjuïc',sl:[
+   {tg:'paid',t:'09:00',n:'Sagrada Família ⭐ — já pago!',ic:'🕍',desc:'ENTRAR NA ABERTURA! Torres da Paixão: elevador para melhor vista. Planejar mínimo 2h.',meta:{price:'já pago ✓',metro:'L2/L5 Sagrada Família'},m:'https://maps.google.com/?q=Sagrada+Familia+Barcelona',i:'sagradafamilia_barcelona',img:'https://source.unsplash.com/featured/400x130/?sagrada+familia+interior+light+barcelona'},
+   {tg:'book',t:'11:00',n:'Recinte Modernista de Sant Pau ✨',ic:'🏛️',desc:'10min a pé! Hospital art nouveau 1902 por Domènech i Montaner. UNESCO. Muito menos turistas que a Sagrada. €16.',meta:{price:'€16',walk:'10min da Sagrada'},m:'https://maps.google.com/?q=Recinte+Modernista+Sant+Pau',i:'recintesantpau',img:'https://source.unsplash.com/featured/400x130/?sant+pau+art+nouveau+barcelona+garden'},
+   {tg:'tip',t:'12:30',n:'Arc de Triomf',ic:'📸',desc:'Foto rápida — o arco de tijolo mais bonito da Espanha.',meta:{price:'gratuito',walk:'20min'},m:'https://maps.google.com/?q=Arc+de+Triomf+Barcelona'},
+   {tg:'food',t:'13:00',n:'Mercat de la Boqueria',ic:'🎪',desc:'La Rambla 91 · Frutas, sucos, jamón, tapas. Mais tranquilo depois das 13h!',meta:{price:'~€10-15/pessoa',metro:'L3 Liceu'},m:'https://maps.google.com/?q=Mercat+de+la+Boqueria+Barcelona'},
+   {tg:'tip',t:'15:00',n:'Barceloneta + Playa de Bogatell',ic:'🏖️',desc:'Barceloneta: clássica. Bogatell (15min a pé): mais calma e local. Último banho de sol!',meta:{metro:'L4 Barceloneta'},m:'https://maps.google.com/?q=Playa+Bogatell+Barcelona'},
+   {tg:'tip',t:'17:00',n:'"El muro del beso" + Ciutadella ❤️',ic:'💋',desc:'Spot romântico para casais + cascata monumental, barcos no lago.',meta:{price:'gratuito'},m:'https://maps.google.com/?q=Parc+de+la+Ciutadella+Barcelona'},
+   {tg:'book',t:'18:00',n:'Teleférico do Porto → Montjuïc 🚡',ic:'🚡',desc:'A forma mais espetacular de subir Montjuïc! Vista panorâmica do porto.',meta:{price:'€16.50 ida/volta',metro:'L4 Barceloneta → parada teleférico'},m:'https://maps.google.com/?q=Transbordador+Aeri+del+Port+Barcelona',w:'https://www.telefericodebarcelona.com'},
+   {tg:'tip',t:'18:45',n:'Castelo de Montjuïc + MNAC',ic:'🏰',desc:'Vista panorâmica. MNAC: escadaria monumental iluminada ao entardecer — de graça, de fora.',meta:{price:'MNAC exterior gratuito',walk:'no Montjuïc'},m:'https://maps.google.com/?q=Montjuïc+Castle'},
+   {tg:'food',t:'20:30',n:'Jantar catalão',ic:'🍽️',desc:'Pa amb tomàquet + butifarra a la brasa + cava. Simples, autêntico, perfeito.',meta:{price:'~€15-20/pessoa'},m:'https://maps.google.com/?q=restaurant+catalan+barcelona'},
+   {tg:'tip',t:'22:00',n:'Plaça Reial à noite',ic:'🌙',desc:'Lanternas desenhadas pelo jovem Gaudí. A praça mais bonita de Barcelona à noite!',m:'https://maps.google.com/?q=Plaça+Reial+Barcelona'},
   ]},
-  {d:'Dom 10 mai',tp:'travel',ti:'Brunch Sant Antoni + Voo BCN→AMS 14:40 ✈️',sl:[
-   {t:'08:30',n:'Brunch no Carrer del Parlament',desc:'A rua mais cool de Barcelona no domingo.',tg:'food',ic:'☕',m:'https://maps.google.com/?q=Carrer+del+Parlament+Barcelona'},
-   {t:'09:30',n:'Patisserie Hofmann ✈️',desc:'Carrer dels Flassaders 44, El Born · O melhor croissant de manteiga de Barcelona. Levar na bolsa de mão! @hofmann_bcn',tg:'food',ic:'🥐',m:'https://maps.google.com/?q=Patisserie+Hofmann+Barcelona',i:'hofmann_bcn'},
-   {t:'10:30',n:'Check-out Rooms Rambla Catalunya',tg:'',ic:'🏨'},
-   {t:'12:00',n:'⚠️ Partir para El Prat (aeroporto)',desc:'Aerobús da Pl. Catalunya: 35 min, €6.75. Chegar ao aeroporto até 12:30!',tg:'tip',ic:'✈️',m:'https://maps.google.com/?q=Barcelona+El+Prat+Airport'},
-   {t:'14:40',n:'Voo BCN → AMS — bem-vindos em casa! ❤️',desc:'Chegada Amsterdam ~16:40.',tg:'',ic:'✈️'},
+  {d:'Dom 10 mai',tp:'travel',ti:'Brunch + Hofmann + Voo BCN→AMS 14:40 ✈️',sl:[
+   {tg:'food',t:'08:30',n:'Brunch no Carrer del Parlament',ic:'☕',desc:'A rua mais cool de Barcelona no domingo.',meta:{metro:'L3 Paral·lel'},m:'https://maps.google.com/?q=Carrer+del+Parlament+Barcelona'},
+   {tg:'food',t:'09:30',n:'Patisserie Hofmann ✈️',ic:'🥐',desc:'Carrer dels Flassaders 44, El Born · O melhor croissant de manteiga de Barcelona. Levar no avião!',meta:{price:'~€3-5 croissant',metro:'L4 Jaume I'},m:'https://maps.google.com/?q=Patisserie+Hofmann+Barcelona',i:'hofmann_bcn'},
+   {tg:'',t:'10:30',n:'Check-out Rooms Rambla Catalunya',ic:'🏨'},
+   {tg:'tip',t:'12:00',n:'⚠️ Partir para El Prat (aeroporto)',ic:'✈️',desc:'Aerobús da Pl. Catalunya: 35 min, €6.75. Chegar ao aeroporto até 12:30!',meta:{price:'Aerobús €6.75',uber:'~€28 do hotel'},m:'https://maps.google.com/?q=Barcelona+El+Prat+Airport'},
+   {tg:'',t:'14:40',n:'Voo BCN → AMS — bem-vindos em casa! ❤️',ic:'✈️',desc:'Chegada Amsterdam ~16:40.'},
   ]},
  ]},
 
 {id:'ams',flag:'🇳🇱',name:'Amsterdam',short:'AMS',dates:'10–26 mai',
- hero:'linear-gradient(135deg,#FF7043,#FFB300)',he:'🌷 🚲 🏛️',
+ c1:'#EA580C',c2:'#FB923C',cl:'rgba(234,88,12,.12)',
+ photo:'https://source.unsplash.com/featured/800x450/?amsterdam,canal,tulips',
  work:'Na casa do Juan ❤️ · Juan: 09:00–17:00 seg–sex · Feriados: 14 e 25 mai',
  accom:{icon:'🏡',name:'Casa do Juan ❤️',addr:'Amsterdam, Noord-Holland, Países Baixos',in:'10 mai · 16:40',out:'26 mai',
-   link:'',map:'https://maps.google.com/?q=Amsterdam',
-   note:'⚠️ URGENTE: Comprar Anne Frank agora — annefrank.org. Keukenhof: verificar data em keukenhof.nl'},
+   note:'🔴 URGENTE: Anne Frank → annefrank.org (esgota semanas antes!) · Keukenhof → verificar data em keukenhof.nl',
+   link:'',map:'https://maps.google.com/?q=Amsterdam'},
  food:[
-  {e:'🧇',n:'Stroopwafel',d:'Biscoito holandês com caramelo — comer em cima de uma chávena quente!',ok:1},
-  {e:'🧀',n:'Kaas (queijo)',d:'Gouda, Edam — provar no mercado Albert Cuyp',ok:1},
-  {e:'🍤',n:'Bitterballen',d:'Bolinhos fritos de ragù de carne — o petisco mais popular da Holanda',ok:1},
-  {e:'🥞',n:'Poffertjes',d:'Mini panquecas fofinhas com manteiga e açúcar',ok:1},
-  {e:'🍎',n:'Appeltaart',d:'Torta de maçã holandesa servida quente com creme',ok:1},
-  {e:'🟡',n:'Kroketten',d:'Croquetes crocantes recheados de ragù — as melhores do mundo!',ok:1},
-  {e:'🐟',n:'Haring',d:'Arenque cru com cebola picada. Não é mariscos — é peixe! ✅',ok:1},
+  {e:'🧇',n:'Stroopwafel',d:'Biscoito com caramelo — comer em cima de uma chávena quente!',img:'https://source.unsplash.com/featured/132x82/?stroopwafel+dutch+cookie',ok:1},
+  {e:'🧀',n:'Kaas (queijo gouda)',d:'Provar fresco no mercado Albert Cuyp — completamente diferente!',img:'https://source.unsplash.com/featured/132x82/?gouda+cheese+dutch',ok:1},
+  {e:'🍤',n:'Bitterballen',d:'Bolinhos fritos de ragù de carne — o petisco mais popular da Holanda',img:'https://source.unsplash.com/featured/132x82/?bitterballen+dutch+fried',ok:1},
+  {e:'🥞',n:'Poffertjes',d:'Mini panquecas fofinhas com manteiga e açúcar de confeiteiro',img:'https://source.unsplash.com/featured/132x82/?poffertjes+dutch+pancakes',ok:1},
+  {e:'🍎',n:'Appeltaart',d:'Torta de maçã holandesa servida quente com creme chantilly',img:'https://source.unsplash.com/featured/132x82/?dutch+apple+pie+cream',ok:1},
+  {e:'🟡',n:'Kroketten',d:'Croquetes crocantes de ragù — as melhores do mundo!',img:'https://source.unsplash.com/featured/132x82/?dutch+croquettes+golden',ok:1},
+  {e:'🐟',n:'Haring (arenque)',d:'Arenque cru com cebola. NÃO é mariscos — é peixe! ✅ Experiência holandesa autêntica.',img:'https://source.unsplash.com/featured/132x82/?raw+herring+fish+onion',ok:1},
  ],
  days:[
   {d:'Dom 10 mai',tp:'free',ti:'Chegada em casa do Juan 🏠❤️',sl:[
-   {t:'16:40',n:'Aterrissar em Schiphol',desc:'Trem Intercity Schiphol → Amsterdam Centraal — 17 min, €5.30.',tg:'tip',ic:'✈️'},
-   {t:'17:30',n:'Chegar na casa do Juan ❤️',desc:'Primeira vez em casa dele. Um momento muito especial. Bem-vindo ao lar!',tg:'',ic:'🏡'},
-   {t:'19:30',n:'Primeiro jantar em Amsterdam',desc:'Delivery ou simples em casa. Domingo de descanso — completamente merecido!',tg:'food',ic:'🍽️'},
+   {tg:'tip',t:'16:40',n:'Aterrissar em Schiphol',ic:'✈️',desc:'Trem Intercity direto Schiphol → Amsterdam Centraal — 17 min.',meta:{price:'€5.30 trem',metro:'Intercity Schiphol → Centraal (17min)'}},
+   {tg:'',t:'17:30',n:'Chegar na casa do Juan ❤️',ic:'🏡',desc:'Primeira vez em casa dele. Um momento muito especial!'},
+   {tg:'food',t:'19:30',n:'Primeiro jantar em Amsterdam',ic:'🍽️',desc:'Delivery ou simples em casa. Domingo de descanso — completamente merecido!'},
   ]},
   {d:'Seg 11 mai',tp:'work',ti:'Descobrir o bairro + Ramen date ❤️',sl:[
-   {t:'09:00',n:'Juan trabalha',tg:'work'},
-   {t:'10:00',n:'Higor descobre o bairro',desc:'Padaria local, Albert Heijn, café do bairro — sentir o ritmo de Amsterdam no dia a dia.',tg:'tip',ic:'🗺️'},
-   {t:'13:00',n:'Almoço juntos em casa',tg:'food',ic:'🍽️'},
-   {t:'17:00',n:'Juan termina',tg:'work'},
-   {t:'20:00',n:'Ramen date ❤️',desc:'Wagamama (Leidseplein) ou ramen local. Primeiro jantar a dois em Amsterdam!',tg:'food',ic:'🍜',m:'https://maps.google.com/?q=Ramen+Amsterdam'},
+   {tg:'work',t:'09:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'tip',t:'10:00',n:'Higor descobre o bairro',ic:'🗺️',desc:'Padaria local, Albert Heijn, café do bairro — sentir o ritmo de Amsterdam no dia a dia.'},
+   {tg:'food',t:'13:00',n:'Almoço juntos em casa',ic:'🍽️'},
+   {tg:'work',t:'17:00',n:'Juan termina',ic:'💻'},
+   {tg:'food',t:'20:00',n:'Ramen date ❤️',ic:'🍜',desc:'Wagamama (Leidseplein) ou ramen local. Primeiro jantar a dois em Amsterdam!',meta:{price:'~€15-20/pessoa',metro:'Tram 1/2/5/7 Leidseplein'},m:'https://maps.google.com/?q=Ramen+Amsterdam'},
   ]},
   {d:'Ter 12 mai',tp:'work',ti:'Jordaan + Passeio de barco pelos canais',sl:[
-   {t:'09:00',n:'Juan trabalha',tg:'work'},
-   {t:'10:00',n:'Higor explora o Jordaan',desc:'O bairro mais bonito de Amsterdam — canais, pontes, galerias, cafés.',tg:'tip',ic:'🌉',m:'https://maps.google.com/?q=Jordaan+Amsterdam'},
-   {t:'13:00',n:'Almoço juntos',tg:'food',ic:'🍽️'},
-   {t:'17:00',n:'Juan termina',tg:'work'},
-   {t:'17:30',n:'Passeio de barco pelos canais ❤️',desc:'Alugar barquinho elétrico (Mokumboot) ~€80-100/2h. A experiência mais romântica de Amsterdam! Sem habilitação.',tg:'book',ic:'🚢',m:'https://maps.google.com/?q=Rent+a+Boat+Amsterdam',w:'https://mokumboot.nl'},
-   {t:'20:30',n:'Samba Kitchen ❤️',desc:'Comida brasileira em Amsterdam — um abraço de casa do outro lado do mundo!',tg:'food',ic:'🇧🇷',m:'https://maps.google.com/?q=Samba+Kitchen+Amsterdam'},
+   {tg:'work',t:'09:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'tip',t:'10:00',n:'Higor explora o Jordaan',ic:'🌉',desc:'O bairro mais bonito de Amsterdam — canais, pontes, galerias, cafés.',meta:{metro:'Tram 13/14/17 Westermarkt'},m:'https://maps.google.com/?q=Jordaan+Amsterdam'},
+   {tg:'food',t:'13:00',n:'Almoço juntos',ic:'🍽️'},
+   {tg:'work',t:'17:00',n:'Juan termina',ic:'💻'},
+   {tg:'book',t:'17:30',n:'Passeio de barco pelos canais ❤️',ic:'🚢',desc:'Alugar barquinho elétrico (Mokumboot) ~€80-100/2h. A experiência mais romântica de Amsterdam! Sem habilitação.',meta:{price:'~€80-100/2h (até 8 pessoas)',metro:'Centraal Station'},m:'https://maps.google.com/?q=Rent+a+Boat+Amsterdam',w:'https://mokumboot.nl',img:'https://source.unsplash.com/featured/400x130/?amsterdam+canal+boat+bridge'},
+   {tg:'food',t:'20:30',n:'Samba Kitchen ❤️',ic:'🇧🇷',desc:'Comida brasileira em Amsterdam — um abraço de casa do outro lado do mundo!',meta:{price:'~€15-25/pessoa'},m:'https://maps.google.com/?q=Samba+Kitchen+Amsterdam'},
   ]},
   {d:'Qua 13 mai',tp:'work',ti:'Anne Frank House + fajitas em casa',sl:[
-   {t:'09:00',n:'Juan trabalha',tg:'work'},
-   {t:'10:00',n:'Anne Frank House ⚠️ COMPRAR AGORA',desc:'annefrank.org — esgota SEMANAS antes! Prinsengracht 263-267. Profundamente emocionante. Não perder!',tg:'book',ic:'🕊️',m:'https://maps.google.com/?q=Anne+Frank+House+Amsterdam',w:'https://www.annefrank.org'},
-   {t:'13:00',n:'Almoço juntos',tg:'food',ic:'🍽️'},
-   {t:'17:00',n:'Juan termina',tg:'work'},
-   {t:'18:00',n:'Leidseplein ao entardecer',desc:'A praça mais animada de Amsterdam — terraços, música ao vivo, aperitivo.',tg:'tip',ic:'🍺',m:'https://maps.google.com/?q=Leidseplein+Amsterdam'},
-   {t:'20:00',n:'Fajitas caseiras juntos ❤️',desc:'Cozinhar fajitas em casa — música, vinho. Uma das noites mais gostosas.',tg:'food',ic:'🌮'},
+   {tg:'work',t:'09:00',n:'Juan trabalha',ic:'💻'},
+   {tg:'book',t:'10:00',n:'Anne Frank House ⚠️ COMPRAR AGORA',ic:'🕊️',desc:'annefrank.org — esgota SEMANAS antes! Prinsengracht 263-267. Profundamente emocionante. Não perder!',meta:{price:'€14',metro:'Tram 13/14/17 Westermarkt',walk:'10min do Centraal'},m:'https://maps.google.com/?q=Anne+Frank+House+Amsterdam',w:'https://www.annefrank.org',img:'https://source.unsplash.com/featured/400x130/?anne+frank+amsterdam+canal+house'},
+   {tg:'food',t:'13:00',n:'Almoço juntos',ic:'🍽️'},
+   {tg:'work',t:'17:00',n:'Juan termina',ic:'💻'},
+   {tg:'tip',t:'18:00',n:'Leidseplein ao entardecer',ic:'🍺',desc:'A praça mais animada de Amsterdam — terraços, música ao vivo, aperitivo.',meta:{metro:'Tram 1/2/5/7 Leidseplein'},m:'https://maps.google.com/?q=Leidseplein+Amsterdam'},
+   {tg:'food',t:'20:00',n:'Fajitas caseiras juntos ❤️',ic:'🌮',desc:'Cozinhar fajitas em casa — música, vinho. Uma das noites mais gostosas da viagem.'},
   ]},
   {d:'Qui 14 mai',tp:'holiday',ti:'Hemelvaartsdag 🇳🇱 — Van Gogh + Vondelpark + Moco',sl:[
-   {t:'10:30',n:'Van Gogh Museum — já pago! ⭐',desc:'€15 pago · Museumplein. Os últimos anos em Auvers são os mais emocionantes. Entrar no horário reservado.',tg:'paid',ic:'🎨',m:'https://maps.google.com/?q=Van+Gogh+Museum+Amsterdam',w:'https://www.vangoghmuseum.nl'},
-   {t:'13:00',n:'Piquenique no Vondelpark',desc:'Comprar no Albert Heijn — gramado, lago com cisnes, flores. O parque mais lindo de Amsterdam.',tg:'food',ic:'🌿',m:'https://maps.google.com/?q=Vondelpark+Amsterdam'},
-   {t:'15:00',n:'Moco Museum',desc:'Banksy, Dalí, Warhol, Basquiat — arte pop contemporânea. Do lado do Van Gogh! @mocomuseum',tg:'book',ic:'🎨',m:'https://maps.google.com/?q=Moco+Museum+Amsterdam',w:'https://mocomuseum.com',i:'mocomuseum'},
-   {t:'18:00',n:'Albert Cuyp Market (De Pijp)',desc:'Maior mercado de rua de Amsterdam — stroopwafels quentes, queijo gouda, flores.',tg:'tip',ic:'🎪',m:'https://maps.google.com/?q=Albert+Cuyp+Market+Amsterdam'},
-   {t:'20:30',n:'Jantar no De Pijp',tg:'food',ic:'🍽️'},
-  ]},
-  {d:'Sex 15 mai',tp:'work',ti:'Hortus Botanicus + Canais',sl:[
-   {t:'09:00',n:'Juan trabalha',tg:'work'},
-   {t:'10:30',n:'Hortus Botanicus',desc:'Jardim botânico de 1638 — estufa tropical, plantas carnívoras, baobás. €10. Um dos mais antigos da Europa!',tg:'tip',ic:'🌿',m:'https://maps.google.com/?q=Hortus+Botanicus+Amsterdam',w:'https://www.dehortus.nl'},
-   {t:'13:00',n:'Almoço juntos',tg:'food',ic:'🍽️'},
-   {t:'17:00',n:'Juan termina',tg:'work'},
-   {t:'18:00',n:'Prinsengracht ao entardecer',desc:'O canal mais bonito de Amsterdam — pontes floridas, casas históricas, barcos-casa.',tg:'tip',ic:'🌉',m:'https://maps.google.com/?q=Prinsengracht+Amsterdam'},
+   {tg:'paid',t:'10:30',n:'Van Gogh Museum — já pago! ⭐',ic:'🎨',desc:'Museumplein. Os últimos anos em Auvers são os mais emocionantes. Entrar no horário reservado.',meta:{price:'já pago ✓',metro:'Tram 2/12 Museumplein'},m:'https://maps.google.com/?q=Van+Gogh+Museum+Amsterdam',w:'https://www.vangoghmuseum.nl',img:'https://source.unsplash.com/featured/400x130/?van+gogh+painting+sunflowers+art'},
+   {tg:'food',t:'13:00',n:'Piquenique no Vondelpark',ic:'🌿',desc:'Comprar no Albert Heijn — gramado, lago com cisnes. O parque mais lindo de Amsterdam.',meta:{price:'~€10-15 supermercado',metro:'Tram 1/2/5 Leidseplein → 5min'},m:'https://maps.google.com/?q=Vondelpark+Amsterdam'},
+   {tg:'book',t:'15:00',n:'Moco Museum',ic:'🎨',desc:'Banksy, Dalí, Warhol, Basquiat — arte pop contemporânea. Do lado do Van Gogh!',meta:{price:'€22.50',metro:'Tram 2/12 Museumplein'},m:'https://maps.google.com/?q=Moco+Museum+Amsterdam',w:'https://mocomuseum.com',i:'mocomuseum'},
+   {tg:'tip',t:'18:00',n:'Albert Cuyp Market (De Pijp)',ic:'🎪',desc:'Maior mercado de rua de Amsterdam — stroopwafels quentes, queijo gouda fresco.',meta:{price:'entrada gratuita',metro:'Tram 3/12/24 Albert Cuypstraat'},m:'https://maps.google.com/?q=Albert+Cuyp+Market+Amsterdam'},
+   {tg:'food',t:'20:30',n:'Jantar no De Pijp',ic:'🍽️',meta:{metro:'De Pijp — bairro gastronômico'},m:'https://maps.google.com/?q=De+Pijp+Amsterdam'},
   ]},
   {d:'Sáb 16 mai',tp:'free',ti:'AWAKENINGS FESTIVAL 🎶',sl:[
-   {t:'10:00',n:'Café da manhã caprichado',desc:'Energia para o dia mais intenso de toda a viagem!',tg:'food',ic:'☕'},
-   {t:'12:00',n:'Awakenings Festival 🎶',desc:'Gashouder / NDSM. Chegar cedo para absorver a atmosfera. Techno de altíssimo nível — um dos melhores festivais do mundo!',tg:'paid',ic:'🎶',m:'https://maps.google.com/?q=Awakenings+Amsterdam',w:'https://awakenings.com'},
-   {t:'23:00',n:'Fim do festival',tg:'',ic:'🌙'},
+   {tg:'food',t:'10:00',n:'Café da manhã caprichado',ic:'☕',desc:'Energia para o dia mais intenso de toda a viagem!'},
+   {tg:'paid',t:'12:00',n:'Awakenings Festival 🎶',ic:'🎶',desc:'Gashouder / NDSM. Chegar cedo para absorver a atmosfera. Techno de altíssimo nível — um dos melhores festivais do mundo!',meta:{price:'já adquirido ✓',metro:'Balsa gratuita Centraal → NDSM'},m:'https://maps.google.com/?q=Awakenings+Amsterdam',w:'https://awakenings.com'},
+   {tg:'',t:'23:00',n:'Fim do festival',ic:'🌙'},
   ]},
   {d:'Dom 17 mai',tp:'free',ti:'Keukenhof juntos 🌷❤️ + Cinema Tuschinski',sl:[
-   {t:'10:30',n:'Acordar com calma + brunch',desc:'Completamente merecido após o Awakenings!',tg:'food',ic:'☕'},
-   {t:'13:00',n:'Keukenhof juntos 🌷❤️ ⚠️',desc:'VERIFICAR DATA em keukenhof.nl — costuma fechar meados de maio! Ônibus direto da Centraal (~1h). Comprar online! 7 milhões de tulipas em 32 hectares. O jardim mais bonito do mundo.',tg:'book',ic:'🌷',m:'https://maps.google.com/?q=Keukenhof+Lisse',w:'https://keukenhof.nl'},
-   {t:'17:00',n:'Volta para Amsterdam',tg:'',ic:'🚌'},
-   {t:'18:30',n:'Jantar romântico',tg:'food',ic:'🍽️'},
-   {t:'20:00',n:'Cinema Pathé Tuschinski ❤️',desc:'O cinema mais bonito do mundo — art déco 1921. Qualquer filme vale só pela sala! @pathetuschinski',tg:'book',ic:'🎬',m:'https://maps.google.com/?q=Pathé+Tuschinski+Amsterdam',w:'https://www.pathe.nl'},
+   {tg:'food',t:'10:30',n:'Acordar com calma + brunch',ic:'☕',desc:'Completamente merecido após o Awakenings!'},
+   {tg:'book',t:'13:00',n:'Keukenhof juntos 🌷❤️ ⚠️',ic:'🌷',desc:'VERIFICAR DATA em keukenhof.nl — costuma fechar meados de maio! Ônibus direto da Centraal (~1h). Comprar online! 7 milhões de tulipas em 32 hectares.',meta:{price:'€19 + ~€3-4 ônibus',metro:'Bus 858 Centraal → Keukenhof (1h)'},m:'https://maps.google.com/?q=Keukenhof+Lisse',w:'https://keukenhof.nl',img:'https://source.unsplash.com/featured/400x130/?keukenhof+tulips+colorful+netherlands'},
+   {tg:'',t:'17:00',n:'Volta para Amsterdam',ic:'🚌'},
+   {tg:'food',t:'18:30',n:'Jantar romântico',ic:'🍽️'},
+   {tg:'book',t:'20:00',n:'Cinema Pathé Tuschinski ❤️',ic:'🎬',desc:'O cinema mais bonito do mundo — art déco 1921. Qualquer filme vale só pela sala!',meta:{price:'~€14-17',metro:'Metro/Tram Rembrandtplein'},m:'https://maps.google.com/?q=Pathé+Tuschinski+Amsterdam',w:'https://www.pathe.nl'},
   ]},
   {d:'Seg 18–Qui 22',tp:'work',ti:'Semana de descobertas 🚲 🍺 🏛️',sl:[
-   {t:'',n:'Passeio de bicicleta pelos canais 🚲',desc:'Alugar bicicletas ~€15/dia — a forma mais autenticamente amsterdâmica de se mover! Jordaan + canais juntos.',tg:'tip',ic:'🚲',m:'https://maps.google.com/?q=Bike+Rental+Amsterdam'},
-   {t:'',n:'Rijksmuseum ⭐',desc:'O mais importante da Holanda — Rembrandt (Ronda da Noite!), Vermeer, Delft. RESERVAR! @rijksmuseum',tg:'book',ic:'🏛️',m:'https://maps.google.com/?q=Rijksmuseum+Amsterdam',w:'https://www.rijksmuseum.nl'},
-   {t:'',n:'Zuiver Spa juntos ❤️',desc:'Piscinas, sauna finlandesa, banho romano. Uma das melhores noites da viagem! RESERVAR. @zuiver_amsterdam',tg:'book',ic:'🛁',m:'https://maps.google.com/?q=Zuiver+Spa+Amsterdam',w:'https://www.dezuiver.nl'},
-   {t:'',n:'Amsterdam Noord — balsa GRÁTIS! 🚢',desc:'Balsa gratuita da Centraal Station até Noord — 5 min! Bairro criativo, street art, cervejarias, NDSM Werf.',tg:'tip',ic:'🚢',m:'https://maps.google.com/?q=Amsterdam+Noord'},
-   {t:'',n:'Brouwerij \'t IJ — cerveja no moinho 🍺',desc:'Cervejaria artesanal DENTRO de um moinho de vento! Impossível ser mais amsterdâmico. @brouwerijhetij',tg:'tip',ic:'🌬️',m:'https://maps.google.com/?q=Brouwerij+IJ+Amsterdam',i:'brouwerijhetij'},
-   {t:'',n:'Rembrandtplein',desc:'Estátuas 3D da Ronda da Noite — interagir com as figuras do quadro de Rembrandt. Super fotogênico!',tg:'tip',ic:'📸',m:'https://maps.google.com/?q=Rembrandtplein+Amsterdam'},
+   {tg:'tip',t:'',n:'Passeio de bicicleta pelos canais 🚲',ic:'🚲',desc:'Alugar bicicletas ~€15/dia — a forma mais autenticamente amsterdâmica de se mover!',meta:{price:'~€15/dia por bicicleta'},m:'https://maps.google.com/?q=Bike+Rental+Amsterdam'},
+   {tg:'book',t:'',n:'Rijksmuseum ⭐',ic:'🏛️',desc:'O mais importante da Holanda — Rembrandt (Ronda da Noite!), Vermeer. RESERVAR!',meta:{price:'€22.50',metro:'Tram 2/12 Rijksmuseum'},m:'https://maps.google.com/?q=Rijksmuseum+Amsterdam',w:'https://www.rijksmuseum.nl',img:'https://source.unsplash.com/featured/400x130/?rijksmuseum+amsterdam+art'},
+   {tg:'book',t:'',n:'Zuiver Spa juntos ❤️',ic:'🛁',desc:'Piscinas, sauna finlandesa, banho romano. Uma das melhores noites da viagem! RESERVAR.',meta:{price:'~€25-35/pessoa'},m:'https://maps.google.com/?q=Zuiver+Spa+Amsterdam',w:'https://www.dezuiver.nl'},
+   {tg:'tip',t:'',n:'Amsterdam Noord — balsa GRÁTIS! 🚢',ic:'🚢',desc:'Balsa gratuita da Centraal Station até Noord — 5 min! Bairro criativo, street art, cervejarias.',meta:{price:'balsa GRATUITA',metro:'Balsa do Centraal Station'},m:'https://maps.google.com/?q=Amsterdam+Noord'},
+   {tg:'tip',t:'',n:"Brouwerij 't IJ — cerveja no moinho 🍺",ic:'🌬️',desc:"Cervejaria artesanal DENTRO de um moinho de vento! Impossível ser mais amsterdâmico.",meta:{price:'~€4-6/caneca',metro:'Tram 14 Pontanusstraat'},m:'https://maps.google.com/?q=Brouwerij+IJ+Amsterdam',i:'brouwerijhetij'},
+   {tg:'tip',t:'',n:'Rembrandtplein',ic:'📸',desc:'Estátuas 3D da Ronda da Noite — interagir com as figuras do quadro de Rembrandt.',meta:{metro:'Metro/Tram Rembrandtplein'},m:'https://maps.google.com/?q=Rembrandtplein+Amsterdam'},
   ]},
   {d:'Sáb 23 mai',tp:'free',ti:'Jordaan + Museumplein + Albert Cuyp',sl:[
-   {t:'10:00',n:'Brunch tardio no Jordaan',desc:'Última vez nesse bairro mágico — sem pressa nenhuma.',tg:'food',ic:'☕',m:'https://maps.google.com/?q=Jordaan+Amsterdam'},
-   {t:'12:30',n:'Museumplein',desc:'A praça dos museus — a foto clássica de Amsterdam.',tg:'tip',ic:'📸',m:'https://maps.google.com/?q=Museumplein+Amsterdam'},
-   {t:'14:30',n:'Albert Cuyp Market',desc:'Comprar stroopwafels e queijo para levar para casa!',tg:'tip',ic:'🎪'},
-   {t:'20:00',n:'Jantar de despedida especial ❤️',desc:'O melhor restaurante que encontrarem — comemorar a viagem dos sonhos.',tg:'food',ic:'🌟'},
+   {tg:'food',t:'10:00',n:'Brunch tardio no Jordaan',ic:'☕',meta:{metro:'Tram 13/14/17 Westermarkt'},m:'https://maps.google.com/?q=Jordaan+Amsterdam'},
+   {tg:'tip',t:'12:30',n:'Museumplein',ic:'📸',desc:'A praça dos museus — a foto clássica de Amsterdam.',meta:{metro:'Tram 2/12 Museumplein'},m:'https://maps.google.com/?q=Museumplein+Amsterdam'},
+   {tg:'tip',t:'14:30',n:'Albert Cuyp Market',ic:'🎪',desc:'Comprar stroopwafels e queijo gouda fresco para levar!',meta:{metro:'Tram 3/12/24 Albert Cuypstraat'}},
+   {tg:'food',t:'20:00',n:'Jantar de despedida especial ❤️',ic:'🌟',desc:'O melhor restaurante que encontrarem — comemorar a viagem dos sonhos.',meta:{price:'~€40-60/pessoa (especial!)'}},
   ]},
   {d:'Seg 25 mai',tp:'holiday',ti:'Pentecostes 🇳🇱 — Último dia juntos ❤️',sl:[
-   {t:'10:00',n:'Última manhã tranquila juntos',desc:'Café, conversa, amor. Guardar tudo na memória.',tg:'food',ic:'☕'},
-   {t:'12:00',n:'Passeio de barco de despedida ❤️',desc:'Última volta pelos canais — a imagem que fica para a vida.',tg:'tip',ic:'🚢'},
-   {t:'15:00',n:'Arrumar malas + compras finais',desc:'Stroopwafels, queijo gouda, tulipas secas, klompen de enfeite!',tg:'tip',ic:'🧀'},
-   {t:'20:00',n:'Jantar final — Juan cozinha ❤️',desc:'O encerramento mais perfeito possível.',tg:'food',ic:'🍽️'},
+   {tg:'food',t:'10:00',n:'Última manhã tranquila juntos',ic:'☕',desc:'Café, conversa, amor. Guardar tudo na memória.'},
+   {tg:'tip',t:'12:00',n:'Passeio de barco de despedida ❤️',ic:'🚢',desc:'Última volta pelos canais — a imagem que fica para a vida.',meta:{price:'~€80-100 (alugar barco de novo)'}},
+   {tg:'tip',t:'15:00',n:'Arrumar malas + compras finais',ic:'🧀',desc:'Stroopwafels, queijo gouda, tulipas secas, klompen de enfeite!'},
+   {tg:'food',t:'20:00',n:'Jantar final — Juan cozinha ❤️',ic:'🍽️',desc:'O encerramento mais perfeito possível.'},
   ]},
   {d:'Ter 26 mai',tp:'travel',ti:'Volta para o Brasil ✈️ AMS→LIS→BRA',sl:[
-   {t:'?',n:'Voo AMS → LIS → BRA',desc:'Verificar horário exato. Malas prontas na noite anterior.',tg:'',ic:'✈️'},
-   {t:'',n:'🧡 Fim da viagem dos sonhos',desc:'35 dias · 5 cidades · 1 amor que floresceu em cada rua da Europa. Até o próximo reencontro!',tg:'tip',ic:'🧡'},
+   {tg:'',t:'?',n:'Voo AMS → LIS → BRA',ic:'✈️',desc:'Verificar horário exato. Malas prontas na noite anterior.',meta:{metro:'Trem Centraal → Schiphol 17min',price:'€5.30 trem Schiphol'}},
+   {tg:'tip',t:'',n:'🧡 Fim da viagem dos sonhos',ic:'🧡',desc:'35 dias · 5 cidades · 1 amor que floresceu em cada rua da Europa. Bem-vindos de volta!'},
   ]},
  ]},
 ];
 
+// ── STORAGE ──────────────────────────────────────
+const SK='eu26_v6';
+let DATA,editMode=false,editCtx=null;
+
+function loadData(){
+  try{const s=localStorage.getItem(SK);if(s)return JSON.parse(s);}catch(e){}
+  return JSON.parse(JSON.stringify(ORIG));
+}
+function saveData(){try{localStorage.setItem(SK,JSON.stringify(DATA));}catch(e){}}
+function resetAll(){
+  localStorage.removeItem(SK);
+  DATA=JSON.parse(JSON.stringify(ORIG));
+  closeEdit();
+  renderCity(activeI);
+}
+DATA=loadData();
+
+// ── RENDER ──────────────────────────────────────
 const tpM={free:'bf',work:'bw',travel:'bt',holiday:'bh',birthday:'bb'};
-const blM={free:'livre',work:'workday',travel:'viagem',holiday:'feriado',birthday:'🎂 aniversário'};
+const blM={free:'livre',work:'workday',travel:'viagem',holiday:'feriado',birthday:'🎂 aniv.'};
 const tgM={paid:'tp ✓ pago',book:'tb reservar',tip:'tt dica',food:'tf comer',car:'tc 🚗 carro'};
-let ai=0;
+let activeI=0;
+
+function setAccent(c){
+  const r=document.documentElement.style;
+  r.setProperty('--a1',c.c1);r.setProperty('--a2',c.c2);r.setProperty('--al',c.cl);
+}
 
 function renderCity(i){
-  ai=i;const c=C[i];
+  activeI=i;
+  const c=DATA[i];
+  setAccent(c);
   document.getElementById('ht').textContent=c.name+' — Europa 2026';
   document.getElementById('hs').textContent=c.dates+' · '+c.flag;
-  document.getElementById('hf').textContent=c.flag;
-  document.getElementById('prog').style.width=((i+1)/C.length*100)+'%';
+  document.getElementById('pgbar').style.width=((i+1)/DATA.length*100)+'%';
   document.querySelectorAll('.ctab').forEach((b,j)=>b.classList.toggle('on',j===i));
   document.querySelectorAll('.nbtn').forEach((b,j)=>b.classList.toggle('on',j===i));
   const main=document.getElementById('main');
   main.innerHTML='';
 
   // Hero
-  const h=document.createElement('div');
-  h.className='city-hero';h.style.background=c.hero;
-  h.innerHTML=`<div class="city-hero-e">${c.he}</div><div><h2>${c.name}</h2><p>${c.dates} · ${c.flag}</p></div>`;
-  main.appendChild(h);
+  const hero=document.createElement('div');
+  hero.className='hero';
+  hero.innerHTML=`<img class="hero-img" src="${c.photo}" onerror="this.style.opacity=0" alt="${c.name}">
+    <div class="hero-fallback" style="background:linear-gradient(135deg,${c.c1},${c.c2})"></div>
+    <div class="hero-ov"></div>
+    <div class="hero-badge">${c.dates}</div>
+    <div class="hero-content"><div class="hero-name">${c.name} ${c.flag}</div><div class="hero-sub">${c.work}</div></div>`;
+  main.appendChild(hero);
 
   // Accom
   const a=c.accom;
   const ac=document.createElement('div');
-  ac.className='accom';
-  ac.innerHTML=`<div class="accom-head"><div class="accom-icon">${a.icon}</div><div><div class="accom-name">${a.name}</div><div class="accom-addr">${a.addr}</div></div></div>
-    <div class="accom-times"><div class="accom-time"><div class="lbl">Check-in</div><div class="val">${a.in}</div></div><div class="accom-time"><div class="lbl">Check-out</div><div class="val">${a.out}</div></div></div>
-    <div class="accom-links">
-      ${a.map?`<a href="${a.map}" class="alink" target="_blank">📍 Mapa</a>`:''}
-      ${a.link?`<a href="${a.link}" class="alink" target="_blank">🔗 Reserva</a>`:''}
-      <div class="anote">⚠️ ${a.note}</div>
+  ac.className='card';
+  ac.innerHTML=`<div class="ac-head"><div class="ac-ico">${a.icon}</div><div><div class="ac-name">${a.name}</div><div class="ac-addr">${a.addr}</div></div></div>
+    <div class="ac-times"><div class="act"><div class="l">Check-in</div><div class="v">${a.in}</div></div><div class="act"><div class="l">Check-out</div><div class="v">${a.out}</div></div></div>
+    <div class="ac-links">
+      ${a.map?`<a href="${a.map}" class="aclk" target="_blank">📍 Mapa</a>`:''}
+      ${a.link?`<a href="${a.link}" class="aclk" target="_blank">🔗 Reserva</a>`:''}
+      <div class="ac-note">⚠️ ${a.note}</div>
     </div>`;
   main.appendChild(ac);
 
   // Food
   const fw=document.createElement('div');
-  fw.innerHTML=`<div class="sec-hdr"><h3>🍽️ Pratos Típicos</h3><span class="alg-pill">🚫 sem bacalhau/mariscos</span></div>`;
-  const fr=document.createElement('div');
-  fr.className='food-row';
+  fw.innerHTML=`<div class="sec-hd"><h2>🍽️ Pratos típicos</h2><span class="alg-chip">🚫 sem camarão · mariscos · bacalhau</span></div>`;
+  const fr=document.createElement('div');fr.className='food-row';
   c.food.forEach(f=>{
     const fc=document.createElement('div');fc.className='fc';
-    const pill=f.ok?'<span class="fc-ok">✅ pode comer</span>':f.warn?'<span class="fc-warn">⚠️ pedir sem mariscos</span>':'<span style="display:inline-block;font-size:8.5px;font-weight:700;margin-top:4px;padding:2px 6px;border-radius:10px;background:rgba(255,59,48,.12);color:var(--red)">🚫 evitar</span>';
-    fc.innerHTML=`<span class="fc-e">${f.e}</span><div class="fc-n">${f.n}</div><div class="fc-d">${f.d}</div>${pill}`;
+    const pill=f.ok?'<span class="fc-pill p-ok">✅ pode comer</span>':f.warn?'<span class="fc-pill p-warn">⚠️ pedir sem mariscos</span>':'<span class="fc-pill p-no">🚫 evitar</span>';
+    fc.innerHTML=`${f.img?`<img src="${f.img}" class="fc-img" alt="${f.n}" onerror="this.style.display='none'">`:`<div class="fc-img" style="background:linear-gradient(135deg,${c.c1}30,${c.c2}30);display:flex;align-items:center;justify-content:center;font-size:28px">${f.e}</div>`}<div class="fc-body"><div class="fc-e">${f.e}</div><div class="fc-n">${f.n}</div><div class="fc-d">${f.d}</div>${pill}</div>`;
     fr.appendChild(fc);
   });
   fw.appendChild(fr);main.appendChild(fw);
 
-  // Work note
-  const wn=document.createElement('div');
-  wn.style.cssText='font-size:11px;color:var(--t2);padding:3px 2px;line-height:1.5';
-  wn.textContent='💼 '+c.work;main.appendChild(wn);
-
   // Days
   c.days.forEach((day,di)=>{
-    const card=document.createElement('div');card.className='day-card';
+    const card=document.createElement('div');card.className='card';
     const bc=tpM[day.tp]||'bw';const bl=blM[day.tp]||'dia';
-    let sh='';
+    let th='';
     day.sl.forEach((s,si)=>{
-      if(s.tg==='work'){sh+=`<div class="wblk"><span>💻</span><span>${s.t} — ${s.n}</span></div>`;return;}
+      if(s.tg==='work'){th+=`<div class="wblk">💻 ${s.t} — ${s.n}</div>`;return;}
       const isL=si===day.sl.length-1;
-      const parts=(tgM[s.tg]||'tt dica').split(' ');const tc=parts[0];const tl=parts.slice(1).join(' ');
-      const tagH=s.tg&&s.tg!=='work'?`<span class="stag ${tc}">${tl}</span>`:'';
+      const pts=(tgM[s.tg]||'tt dica').split(' ');
+      const tagH=s.tg&&s.tg!=='work'?`<span class="stag ${pts[0]}">${pts.slice(1).join(' ')}</span>`:'';
+      let metaH='';
+      if(s.meta){const m=s.meta;
+        if(m.price)metaH+=`<span class="smeta">💶 ${m.price}</span>`;
+        if(m.metro)metaH+=`<span class="smeta">🚇 ${m.metro}</span>`;
+        if(m.walk)metaH+=`<span class="smeta">🚶 ${m.walk}</span>`;
+        if(m.uber)metaH+=`<span class="smeta">🚕 ${m.uber}</span>`;
+      }
       const lks=[];
-      if(s.m)lks.push(`<a href="${s.m}" class="lk" target="_blank">📍</a>`);
-      if(s.i)lks.push(`<a href="https://instagram.com/${s.i}/" class="lk" target="_blank">@</a>`);
-      if(s.w)lks.push(`<a href="${s.w}" class="lk" target="_blank">🌐</a>`);
-      sh+=`<div class="slot"><div class="sl-left"><span class="sl-time">${s.t||''}</span></div><div class="sl-line ${isL?'sl-nl':''}"><span class="sl-icon">${s.ic||'📍'}</span><div class="sl-vline"></div></div><div class="sl-right"><div class="sl-name">${s.n}</div>${s.desc?`<div class="sl-desc">${s.desc}</div>`:''}<div class="sl-row">${tagH}${lks.join('')}</div></div></div>`;
+      if(s.m)lks.push(`<a href="${s.m}" class="slk" target="_blank">📍 Maps</a>`);
+      if(s.i)lks.push(`<a href="https://instagram.com/${s.i}/" class="slk" target="_blank">📷 @${s.i}</a>`);
+      if(s.w)lks.push(`<a href="${s.w}" class="slk" target="_blank">🌐 Site</a>`);
+      const picH=s.img?`<div class="sl-pic"><img src="${s.img}" alt="${s.n}" onerror="this.closest('.sl-pic').style.display='none'"></div>`:'';
+      th+=`<div class="slot"><div class="sl-l"><span class="sl-tm">${s.t||''}</span></div>
+        <div class="sl-mid ${isL?'sl-noln':''}"><div class="sl-dot">${s.ic||'📍'}</div><div class="sl-vl"></div></div>
+        <div class="sl-r"><div class="sl-row"><div class="sl-name">${s.n}</div>
+        <button class="seb" onclick="openEdit(${i},${di},${si})">✏️</button></div>
+        ${s.desc?`<div class="sl-desc">${s.desc}</div>`:''}
+        ${picH}
+        ${metaH?`<div class="sl-meta">${metaH}</div>`:''}
+        ${(tagH||lks.length)?`<div class="sl-tags">${tagH}${lks.join('')}</div>`:''}</div></div>`;
     });
-    card.innerHTML=`<div class="dh ${day.tp}" id="dh${i}_${di}"><span class="d-date">${day.d}</span><span class="d-title">${day.ti}</span><span class="dbadge ${bc}">${bl}</span><span class="chv" id="cv${i}_${di}">▾</span></div><div class="dbody" id="db${i}_${di}">${day.route?`<div class="route">${day.route}</div>`:''}<div class="slots">${sh}</div></div>`;
+    card.innerHTML=`<div class="dh ${day.tp}" id="dh${i}_${di}">
+      <span class="d-dt">${day.d}</span><span class="d-ti">${day.ti}</span>
+      <span class="dbadge ${bc}">${bl}</span><span class="chv" id="cv${i}_${di}">▾</span></div>
+      <div class="dbody" id="db${i}_${di}">
+        ${day.route?`<div class="routebar">${day.route}</div>`:''}
+        <div class="tl">${th}</div>
+        <button class="add-slot" onclick="addSlot(${i},${di})">+ Adicionar atividade</button>
+      </div>`;
     card.querySelector('.dh').addEventListener('click',()=>{
       document.getElementById(`db${i}_${di}`).classList.toggle('op');
       document.getElementById(`cv${i}_${di}`).classList.toggle('op');
@@ -567,18 +696,101 @@ function renderCity(i){
     main.appendChild(card);
   });
 
-  const fb=document.getElementById(`db${i}_0`);const fc=document.getElementById(`cv${i}_0`);
-  if(fb){fb.classList.add('op');fc.classList.add('op');}
+  const fb=document.getElementById(`db${i}_0`);const fc2=document.getElementById(`cv${i}_0`);
+  if(fb){fb.classList.add('op');fc2.classList.add('op');}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-const ctabs=document.getElementById('ctabs');const bnav=document.getElementById('bnav');
-C.forEach((c,i)=>{
-  const b=document.createElement('button');b.className='ctab'+(i===0?' on':'');
-  b.textContent=c.flag+' '+c.name;b.addEventListener('click',()=>renderCity(i));ctabs.appendChild(b);
-  const nb=document.createElement('button');nb.className='nbtn'+(i===0?' on':'');
-  nb.innerHTML=`<span class="nbtn-f">${c.flag}</span><span class="nbtn-l">${c.short}</span>`;
-  nb.addEventListener('click',()=>renderCity(i));bnav.appendChild(nb);
+// ── EDIT ──────────────────────────────────────
+function toggleEdit(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  const btn=document.getElementById('edit-btn');
+  btn.classList.toggle('on',editMode);
+  btn.textContent=editMode?'✅':'✏️';
+}
+
+function openEdit(ci,di,si){
+  editCtx={ci,di,si};
+  const s=DATA[ci].days[di].sl[si];
+  document.getElementById('esh-t').textContent='Editar: '+s.n;
+  document.getElementById('ef-t').value=s.t||'';
+  document.getElementById('ef-n').value=s.n||'';
+  document.getElementById('ef-d').value=s.desc||'';
+  document.getElementById('ef-ic').value=s.ic||'';
+  document.getElementById('ef-price').value=s.meta?.price||'';
+  document.getElementById('ef-metro').value=s.meta?.metro||'';
+  document.getElementById('ef-walk').value=s.meta?.walk||'';
+  document.getElementById('ef-uber').value=s.meta?.uber||'';
+  document.getElementById('ef-m').value=s.m||'';
+  document.getElementById('ef-i').value=s.i||'';
+  document.getElementById('ef-w').value=s.w||'';
+  document.querySelectorAll('.topt').forEach(b=>b.classList.toggle('sel',b.dataset.tag===(s.tg||'')));
+  document.getElementById('eov').classList.add('open');
+}
+
+function closeEdit(){document.getElementById('eov').classList.remove('open');editCtx=null;}
+
+function saveSlot(){
+  if(!editCtx)return;
+  const{ci,di,si}=editCtx;
+  const s=DATA[ci].days[di].sl[si];
+  s.t=document.getElementById('ef-t').value;
+  s.n=document.getElementById('ef-n').value;
+  s.desc=document.getElementById('ef-d').value;
+  s.ic=document.getElementById('ef-ic').value;
+  const sel=document.querySelector('.topt.sel');
+  s.tg=sel?sel.dataset.tag:'';
+  const p=document.getElementById('ef-price').value;
+  const mt=document.getElementById('ef-metro').value;
+  const wk=document.getElementById('ef-walk').value;
+  const ub=document.getElementById('ef-uber').value;
+  if(p||mt||wk||ub){s.meta={};if(p)s.meta.price=p;if(mt)s.meta.metro=mt;if(wk)s.meta.walk=wk;if(ub)s.meta.uber=ub;}
+  else delete s.meta;
+  const m=document.getElementById('ef-m').value;
+  const ig=document.getElementById('ef-i').value;
+  const w=document.getElementById('ef-w').value;
+  if(m)s.m=m;else delete s.m;
+  if(ig)s.i=ig;else delete s.i;
+  if(w)s.w=w;else delete s.w;
+  saveData();closeEdit();renderCity(activeI);
+}
+
+function deleteSlot(){
+  if(!editCtx)return;
+  if(!confirm('Deletar esta atividade?'))return;
+  const{ci,di,si}=editCtx;
+  DATA[ci].days[di].sl.splice(si,1);
+  saveData();closeEdit();renderCity(activeI);
+}
+
+function addSlot(ci,di){
+  DATA[ci].days[di].sl.push({t:'',n:'Nova atividade',tg:'tip',ic:'📍',desc:''});
+  saveData();renderCity(activeI);
+  setTimeout(()=>{openEdit(ci,di,DATA[ci].days[di].sl.length-1);},80);
+}
+
+document.querySelectorAll('.topt').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.topt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+  });
+});
+
+// ── INIT ──────────────────────────────────────
+const ctabs=document.getElementById('ctabs');
+const bnav=document.getElementById('bnav');
+DATA.forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.className='ctab'+(i===0?' on':'');
+  b.textContent=c.flag+' '+c.name;
+  b.addEventListener('click',()=>renderCity(i));
+  ctabs.appendChild(b);
+  const nb=document.createElement('button');
+  nb.className='nbtn'+(i===0?' on':'');
+  nb.innerHTML=`<span class="nbf">${c.flag}</span><span class="nbl">${c.short}</span>`;
+  nb.addEventListener('click',()=>renderCity(i));
+  bnav.appendChild(nb);
 });
 renderCity(0);
 </script>
